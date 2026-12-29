@@ -7,6 +7,8 @@ The package of this project, written in its own language. default.nix builds it.
 !:=src=./.=:!
 !:=meta.description=悪魔: File Archetype for Tenshi=:!
 !:=meta.mainProgram=akuten=:!
+!:.meta.maintainers=narraty.:!
+!:=meta.license=gpl3Plus=:!
 !:.buildInputs=python3.:!
 
 !:=dontBuild=true=:!

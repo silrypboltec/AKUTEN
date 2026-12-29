@@ -16,29 +16,29 @@ An AKUTEN file is a document that people read, with definitions in it that progr
 
 The first line may be `;; AKUTEN 1`. It lets tools detect the type without the file name.
 
-| You write | It is |
-|---|---|
-| `;; text` | a comment, if it is all of the line |
-| `# text` | a heading, up to `######` |
-| `- text` | a list item, two spaces of indentation per level |
-| `- [ ] text`, `- [x] text` | an open task, a done task |
-| `@word` | a tag: letters, digits, `-` and `_` |
-| `[text](target)`, `https://...` | a link to a URL or a file |
-| `![alt](target)` | an image |
-| three backticks, lines, three backticks | code |
-| anything else | text |
+| You write                               | It is                                            |
+|-----------------------------------------|--------------------------------------------------|
+| `;; text`                               | a comment, if it is all of the line              |
+| `# text`                                | a heading, up to `######`                        |
+| `- text`                                | a list item, two spaces of indentation per level |
+| `- [ ] text`, `- [x] text`              | an open task, a done task                        |
+| `@word`                                 | a tag: letters, digits, `-` and `_`              |
+| `[text](target)`, `https://...`         | a link to a URL or a file                        |
+| `![alt](target)`                        | an image                                         |
+| three backticks, lines, three backticks | code                                             |
+| anything else                           | text                                             |
 
 These are for people and editors. They have no meaning for programs, except that nothing is read as a definition in comments, in code and in `` `backticks` ``. The backticks of code start at the beginning of the line.
 
 ## Definitions
 
-| You write | It is |
-|---|---|
-| `!:=name=value=:!` | a variable |
-| `!:.name=item, item.:!` | a list |
+| You write               | It is                                            |
+|-------------------------|--------------------------------------------------|
+| `!:=name=value=:!`      | a variable                                       |
+| `!:.name=item, item.:!` | a list                                           |
 | `!:< name:kind` … `>:!` | a block, or a function if its kind is a language |
-| `!:=name=:!` | a reference to any variable, list or function |
-| `$name`, `${name}` | the same, inside of values |
+| `!:=name=:!`            | a reference to any variable, list or function    |
+| `$name`, `${name}`      | the same, inside of values                       |
 
 **Names** consist of letters, digits, `_` and `.`, and start with a letter or `_`. By convention, a name with a dot belongs to the program (`border.width`), and one without a dot is a variable that the author made up.
 
@@ -55,11 +55,11 @@ These are for people and editors. They have no meaning for programs, except that
 
 The program knows some kinds of blocks and decides what their lines mean. `keys` also stands for `keys.resize` or any other `keys.NAME`. There are three formats:
 
-| Format | A line is | Comments, empty lines |
-|---|---|---|
-| `entries` | `key -> value`, split at the first `->` | left out |
-| `lines` | text | left out |
-| `text` | untouched, together with all other lines | stay |
+| Format    | A line is                                | Comments, empty lines |
+|-----------|------------------------------------------|-----------------------|
+| `entries` | `key -> value`, split at the first `->`  | left out              |
+| `lines`   | text                                     | left out              |
+| `text`    | untouched, together with all other lines | stay                  |
 
 **Functions** are blocks of a kind that the program does not know. The kind is the language: `sh` and `bash` run in bash, `python` and `py` in python3, and any other name is a program that gets the code on its standard input.
 
@@ -105,15 +105,15 @@ A schema says what a program accepts. It is an AKUTEN file with two kinds of blo
 >:!
 ```
 
-| Type | Accepts | In JSON |
-|---|---|---|
-| `text` | anything | string |
-| `switch` | `on` `yes` `true` `1`, `off` `no` `false` `0` | boolean |
-| `integer` | `5` `-10`, up to 18 digits | number |
-| `number` | `0.8` `1` `-0.05` `1e3` | number |
-| `color` | `#ff2a54`, or `#ff2a54cc` with transparency | string |
-| `left\|right` | one of these words, in upper or lower case | string, as in the schema |
-| `list`, `list of TYPE` | items of that type; without one, `text` | array |
+| Type                   | Accepts                                       | In JSON                  |
+|------------------------|-----------------------------------------------|--------------------------|
+| `text`                 | anything                                      | string                   |
+| `switch`               | `on` `yes` `true` `1`, `off` `no` `false` `0` | boolean                  |
+| `integer`              | `5` `-10`, up to 18 digits                    | number                   |
+| `number`               | `0.8` `1` `-0.05` `1e3`                       | number                   |
+| `color`                | `#ff2a54`, or `#ff2a54cc` with transparency   | string                   |
+| `left\|right`          | one of these words, in upper or lower case    | string, as in the schema |
+| `list`, `list of TYPE` | items of that type; without one, `text`       | array                    |
 
 After the type come rules, separated by commas:
 
@@ -154,16 +154,16 @@ With a schema, these are mistakes: values of the wrong type, names with a dot th
 
 `mkPackage ./package.AKUTEN` gives the definitions to `stdenv.mkDerivation`:
 
-| In the file | In Nix |
-|---|---|
-| variable | string; `true` and `false` become booleans |
-| list | list of strings |
-| `buildInputs`, `nativeBuildInputs`, `propagatedBuildInputs`, `propagatedNativeBuildInputs`, `checkInputs`, `nativeCheckInputs` | packages of nixpkgs, also `python3Packages.requests` |
-| name with dots, `meta.description` | nested attributes |
-| `src=./folder` | that folder, relative to the file |
-| `src.url`, `src.hash`, … | arguments of `fetchurl`, or of the function named by `src.fetcher`, such as `fetchFromGitHub` |
-| `meta.license=mit` | `lib.licenses.mit` |
-| `sh` function | a phase or hook, `installPhase`, `postInstall` |
+| In the file                                                                                                                    | In Nix                                                                                        |
+|--------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| variable                                                                                                                       | string; `true` and `false` become booleans                                                    |
+| list                                                                                                                           | list of strings                                                                               |
+| `buildInputs`, `nativeBuildInputs`, `propagatedBuildInputs`, `propagatedNativeBuildInputs`, `checkInputs`, `nativeCheckInputs` | packages of nixpkgs, also `python3Packages.requests`                                          |
+| name with dots, `meta.description`                                                                                             | nested attributes                                                                             |
+| `src=./folder`                                                                                                                 | that folder, relative to the file                                                             |
+| `src.url`, `src.hash`, …                                                                                                       | arguments of `fetchurl`, or of the function named by `src.fetcher`, such as `fetchFromGitHub` |
+| `meta.license=mit`                                                                                                             | `lib.licenses.mit`                                                                            |
+| `sh` function                                                                                                                  | a phase or hook, `installPhase`, `postInstall`                                                |
 
 `$version` in a value is replaced if the file defines `version`, and `$out` stays for the build. Code of functions stays as it is, and sees the variables as usual in a build. Functions cannot be used as values, as nothing runs during evaluation. Any mistake stops the build.
 
