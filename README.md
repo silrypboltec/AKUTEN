@@ -39,16 +39,47 @@ An `.AKUTEN` file is a document with definitions in it. People read the text, pr
 | [src/](src) | the reader, in C without dependencies: a library and the `akuten` command |
 | [python/](python) | the same for Python |
 | [nix/lib.nix](nix/lib.nix) | packages and configs in Nix |
-| [editors/](editors) | colors for nine editors and tools, and the Akuma theme |
+| [editors/](editors) | syntax highlighting for ten editors and tools, and the Akuma theme |
 | [examples/](examples) | [documents](examples/documents), a [config](examples/config/config.AKUTEN) with its [schema](examples/config/schema.AKUTEN), a [package](examples/package/package.AKUTEN) |
 | [tests/cases/](tests/cases) | inputs and results to test other readers |
 
 ## Install
 
+### NixOS
+
+```nix
+# flake.nix
+inputs.akuma = {
+  url = "github:silrypboltec/AKUTEN";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+```
+
+```nix
+# configuration.nix, with specialArgs = { inherit inputs; }
+{ inputs, pkgs, ... }:
+{
+  environment.systemPackages = [ inputs.akuma.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+  # NixOS only links some folders of share into the system. These are for the editors.
+  environment.pathsToLink = [
+    "/share/nvim"
+    "/share/gtksourceview-5"
+    "/share/org.kde.syntax-highlighting"
+    "/share/vscode"
+    "/share/bat"
+    "/share/kitty"
+  ];
+}
+```
+
+This gives you the `akuten` command and the file type with its icon. Neovim, Kate and GNOME Text Editor highlight `.AKUTEN` files from then on. The others need [one more step](#in-your-editor), with files that are now in `/run/current-system/sw/share`.
+
+### Anywhere else
+
 ```sh
-nix build                    # everything, in ./result
-make                         # only the command, as build/akuten, and build/libakuten.a
-pip install ./python         # the Python module, which needs the command
+nix profile install github:silrypboltec/AKUTEN    # everything, with Nix
+make                                              # only the command, as build/akuten, and build/libakuten.a
+pip install ./python                              # the Python module, which needs the command
 ```
 
 It runs on Linux and macOS.
@@ -123,7 +154,7 @@ const config = JSON.parse(stdout);
 
 ```nix
 {
-  inputs.akuma.url = "path:/path/to/AkumaTenshi";
+  inputs.akuma.url = "github:silrypboltec/AKUTEN";
   outputs = { nixpkgs, akuma, ... }:
     let
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
@@ -139,21 +170,26 @@ Both build a small derivation during evaluation (import from derivation). That w
 
 ## In your editor
 
-| Program | Set up |
-|---|---|
-| Emacs | add [editors/emacs](editors/emacs) to `load-path`, `(load "akuten-mode-autoloads")`, and `(load-theme 'akuma t)` |
-| Neovim | copy the folders in [editors/vim](editors/vim) to `~/.config/nvim`, then `:colorscheme akuma` |
-| Vim | the same with `~/.vim`, and `:set termguicolors` in a terminal |
-| VS Code, VSCodium | copy [editors/vscode](editors/vscode) to `~/.vscode/extensions/akuma.akuten` or `~/.vscode-oss/extensions/akuma.akuten` |
-| JetBrains | Settings, Editor, TextMate Bundles: add [editors/vscode](editors/vscode) |
-| Kate, KWrite, KDevelop | copy `akuten.xml` of [editors/kate](editors/kate) to `~/.local/share/org.kde.syntax-highlighting/syntax`, and `akuma.theme` to `themes` next to it |
-| GNOME Text Editor | copy `akuten.lang` of [editors/gtksourceview](editors/gtksourceview) to `~/.local/share/gtksourceview-5/language-specs`, and `akuma.xml` to `styles` next to it. For gedit, it is `gtksourceview-4` or `libgedit-gtksourceview-300` |
-| Sublime Text | copy the files in [editors/sublime](editors/sublime) to `Packages/User` |
-| bat | copy them to `syntaxes` and `themes` in `~/.config/bat`, then `bat cache --build` and `--theme Akuma` |
-| nano | `include "/path/to/akuten.nanorc"` in `~/.config/nano/nanorc` |
-| kitty | `include /path/to/akuma.conf` in `kitty.conf` (only the colors) |
+There are two separate things in [editors/](editors):
 
-The Nix package puts all of these into `share`, where Emacs, Neovim and Kate find them by themselves if it is installed in your profile. The colors come from [editors/palette.AKUTEN](editors/palette.AKUTEN).
+- **Syntax highlighting:** the editor recognizes `.AKUTEN` files, and colors names, values, references, statements and so on. It works with every color scheme you use.
+- **The Akuma theme:** a dark color scheme for the whole editor and all languages. It is optional.
+
+| Program | Highlighting | Theme |
+|---|---|---|
+| Emacs | add [editors/emacs](editors/emacs) to `load-path`, then `(load "akuten-mode-autoloads")` | `(load-theme 'akuma t)` |
+| Neovim | nothing on NixOS. Else copy the folders in [editors/vim](editors/vim) to `~/.config/nvim` | `:colorscheme akuma` |
+| Vim | copy the same folders to `~/.vim` | the same, with `:set termguicolors` in a terminal |
+| VS Code, VSCodium | `code --install-extension akuten.vsix`, or `codium`. The file is in `share/vscode`, or made by `make build/akuten.vsix` | pick Akuma under Color Theme |
+| JetBrains | Settings, Editor, TextMate Bundles: add [editors/vscode](editors/vscode) | none |
+| Kate, KWrite, KDevelop | nothing on NixOS. Else copy [akuten.xml](editors/kate/akuten.xml) to `~/.local/share/org.kde.syntax-highlighting/syntax` | `akuma.theme`, to `themes` next to it |
+| GNOME Text Editor | nothing on NixOS. Else copy [akuten.lang](editors/gtksourceview/akuten.lang) to `~/.local/share/gtksourceview-5/language-specs` | `akuma.xml`, to `styles` next to it |
+| Sublime Text | copy `akuten.sublime-syntax` of [editors/sublime](editors/sublime) to `Packages/User` | `Akuma.tmTheme`, to the same place |
+| bat | copy `akuten.sublime-syntax` to `~/.config/bat/syntaxes`, then `bat cache --build` | `Akuma.tmTheme`, to `~/.config/bat/themes`, and `--theme Akuma` |
+| nano | `include "/path/to/akuten.nanorc"` in `~/.config/nano/nanorc` | in the same file |
+| kitty | none, as it is a terminal | `include /path/to/akuma.conf` in `kitty.conf` |
+
+The colors of the theme come from [editors/palette.AKUTEN](editors/palette.AKUTEN).
 
 In Emacs, `C-c C-r` shows the values in place of the syntax, and asks before it runs functions. `C-c C-o` opens a link, and `C-c C-i` shows or hides images. In Vim, `:AkutenRender` shows the document with its values in a new window. Both need the `akuten` command.
 

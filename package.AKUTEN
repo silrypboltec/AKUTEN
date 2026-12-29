@@ -13,7 +13,9 @@ The package of this project, written in its own language. default.nix builds it.
 !:.meta.maintainers=narraty.:!
 
 !:=doCheck=true=:!
-!:.nativeCheckInputs=python3.:!
+!:.nativeBuildInputs=python3.:!
+;; -B, as a build folder of this computer may be in the source
+!:=buildFlags=-B=:!
 
 !:< checkPhase:sh
   runHook preCheck
@@ -39,6 +41,8 @@ The package of this project, written in its own language. default.nix builds it.
   mkdir -p $out/share/nvim/site $out/share/vscode/extensions
   cp -r editors/vim/* $out/share/nvim/site
   cp -r editors/vscode $out/share/vscode/extensions/akuma.akuten
+  make -B build/akuten.vsix
+  install -Dm644 -t $out/share/vscode build/akuten.vsix
   install -Dm644 -t $out/share/org.kde.syntax-highlighting/syntax editors/kate/akuten.xml
   install -Dm644 -t $out/share/org.kde.syntax-highlighting/themes editors/kate/akuma.theme
   for version in 4 5; do
