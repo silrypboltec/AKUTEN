@@ -9,35 +9,49 @@
 </div>
 
 ```
-;; AKUTEN 1
+;; AKUTEN 2
 # My bar
 I like it thin: !:=bar.height=28=:! pixels.
 
-!:=terminal=kitty=:!
+!:.workspaces=1, 2, 3.:!
+!:{ theme =
+  bg -> #1d1723
+}:!
+
+!:? $USER == "puppy"
+  !:=terminal=kitty=:!
+|:?
+  !:=terminal=xterm=:!
+?:!
 
 !:< apps:keys
   Super + Return -> run $terminal
+  !:@ ws in workspaces
+    Super + $ws -> workspace $ws
+  @:!
 >:!
 ```
 
-An `.AKUTEN` file is a document with definitions in it. People read the text, programs read the `!:` parts. [SPEC.md](SPEC.md) describes the whole language.
+An `.AKUTEN` file is a document with definitions in it. People read the text, programs read the `!:` parts. [SPEC.md](SPEC.md) describes the whole language, and [this example](examples/documents/Features.AKUTEN) shows all of it.
 
 | Folder | |
 |---|---|
-| [akuten.py](akuten.py) | the reader: a command and a Python module, without dependencies |
+| [src/](src) | the reader, in C without dependencies: a library and the `akuten` command |
+| [python/](python) | the same for Python |
 | [nix/lib.nix](nix/lib.nix) | packages and configs in Nix |
-| [emacs/](emacs), [share/](share) | Emacs mode, file type, icon, template |
-| [examples/](examples) | a [document](examples/documents/Groceries.AKUTEN), a [config](examples/config/config.AKUTEN) with its [schema](examples/config/schema.AKUTEN), a [package](examples/package/package.AKUTEN) |
-| [tests/cases/](tests/cases) | inputs and results to test readers in other languages |
+| [editors/](editors) | colors for nine editors and tools, and the Akuma theme |
+| [examples/](examples) | [documents](examples/documents), a [config](examples/config/config.AKUTEN) with its [schema](examples/config/schema.AKUTEN), a [package](examples/package/package.AKUTEN) |
+| [tests/cases/](tests/cases) | inputs and results to test other readers |
 
 ## Install
 
 ```sh
 nix build                    # everything, in ./result
-pip install .                # only the command and the Python module
+make                         # only the command, as build/akuten, and build/libakuten.a
+pip install ./python         # the Python module, which needs the command
 ```
 
-Or copy `akuten.py`. It needs Python 3.11 on Linux or macOS.
+It runs on Linux and macOS.
 
 ## The command
 
@@ -64,7 +78,19 @@ Functions can run any command, so nothing runs without `--run`. Only use it with
 >:!
 ```
 
-**2.** Read the config. In Python:
+**2.** Read the config. In C, with `src/akuten.c` and `src/akuten.h` in your program:
+
+```c
+char *why;
+Akuten *file = akuten_load("config.AKUTEN", &(AkutenOptions){.schema = "schema.AKUTEN"}, &why);
+if (!file)
+	return puts(why), 1;
+const AkutenValue *options = akuten_get(akuten_root(file), "options");
+printf("%lld\n", akuten_get(options, "bar.height")->integer); /* checked, or the default */
+akuten_free(file);
+```
+
+In Python:
 
 ```python
 import akuten
@@ -111,20 +137,34 @@ const config = JSON.parse(stdout);
 
 Both build a small derivation during evaluation (import from derivation). That works in your own flakes, but not in nixpkgs.
 
-## In Emacs
+## In your editor
 
-The Nix package installs `akuten-mode`. Otherwise, add [emacs/](emacs) to `load-path` and `(require 'akuten-mode)`.
-
-| Key | |
+| Program | Set up |
 |---|---|
-| `C-c C-r` | show values in place of the syntax, or the source again. Asks before it runs a function |
-| `C-c C-o`, middle click | open the link |
-| `C-c C-i` | show or hide images |
+| Emacs | add [editors/emacs](editors/emacs) to `load-path`, `(load "akuten-mode-autoloads")`, and `(load-theme 'akuma t)` |
+| Neovim | copy the folders in [editors/vim](editors/vim) to `~/.config/nvim`, then `:colorscheme akuma` |
+| Vim | the same with `~/.vim`, and `:set termguicolors` in a terminal |
+| VS Code, VSCodium | copy [editors/vscode](editors/vscode) to `~/.vscode/extensions/akuma.akuten` or `~/.vscode-oss/extensions/akuma.akuten` |
+| JetBrains | Settings, Editor, TextMate Bundles: add [editors/vscode](editors/vscode) |
+| Kate, KWrite, KDevelop | copy `akuten.xml` of [editors/kate](editors/kate) to `~/.local/share/org.kde.syntax-highlighting/syntax`, and `akuma.theme` to `themes` next to it |
+| GNOME Text Editor | copy `akuten.lang` of [editors/gtksourceview](editors/gtksourceview) to `~/.local/share/gtksourceview-5/language-specs`, and `akuma.xml` to `styles` next to it. For gedit, it is `gtksourceview-4` or `libgedit-gtksourceview-300` |
+| Sublime Text | copy the files in [editors/sublime](editors/sublime) to `Packages/User` |
+| bat | copy them to `syntaxes` and `themes` in `~/.config/bat`, then `bat cache --build` and `--theme Akuma` |
+| nano | `include "/path/to/akuten.nanorc"` in `~/.config/nano/nanorc` |
+| kitty | `include /path/to/akuma.conf` in `kitty.conf` (only the colors) |
+
+The Nix package puts all of these into `share`, where Emacs, Neovim and Kate find them by themselves if it is installed in your profile. The colors come from [editors/palette.AKUTEN](editors/palette.AKUTEN).
+
+In Emacs, `C-c C-r` shows the values in place of the syntax, and asks before it runs functions. `C-c C-o` opens a link, and `C-c C-i` shows or hides images. In Vim, `:AkutenRender` shows the document with its values in a new window. Both need the `akuten` command.
 
 ## Tests
 
 ```sh
-python3 tests/test_akuten.py
-emacs -Q --batch -L emacs -l tests/akuten-mode-test.el
+make check
+emacs -Q --batch -L editors/emacs -l tests/akuten-mode-test.el
 nix flake check
 ```
+
+## License
+
+[GPL 3 or later](LICENSE)

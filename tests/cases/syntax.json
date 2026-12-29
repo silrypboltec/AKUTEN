@@ -16,6 +16,7 @@
     ],
     "none": []
   },
+  "maps": {},
   "functions": {
     "code": {
       "language": "sh",

@@ -1,0 +1,13 @@
+[project]
+name = "akuten"
+version = "0.7.0"
+description = "Akuma Tenshi (.AKUTEN) for Python. Needs the akuten program."
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.9"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["akuten"]

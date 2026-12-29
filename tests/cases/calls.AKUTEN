@@ -1,0 +1,43 @@
+!:> early(1) <:!
+!:=browser=firefox=:!
+!:( launch(app, workspace)
+  workspace !:$workspace$:! -> exec !:$app$:!
+):!
+!:( scheme(name, color)
+  !:=color_!:$name$:!=!:$color$:!=:!
+  !:( made_by_!:$name$:!(x)
+  ):!
+):!
+!:( twice(x)
+!:$x$:!!:$x$:!
+):!
+!:( pick(x)
+  !:? $x == a
+    first
+  |:?
+    other !:> twice(!:$x$:!) <:!
+  ?:!
+):!
+!:> scheme(bg, "#000, \"dark\" (or so)") <:!
+!:> made_by_bg(1) <:!
+!:=quad=!:> twice(!:> twice("a b") <:!) <:!=:!
+!:=p=!:> pick(a) <:! and !:> pick($browser) <:!, `!:> pick(x) <:!`=:!
+!:=nothing=[!:> scheme(x, y) <:!]=:!
+!:< k:keys
+  !:> launch("$browser", 2) <:!
+  Super + a -> !:> twice(x) <:!
+  !:> launch(only one) <:!
+>:!
+!:( endless(x)
+  !:> endless(!:$x$:!) <:!
+):!
+!:=wrong=!:> endless(1) <:!=:!
+!:=wrong=!:> launch(a, ) <:!=:!
+!:=wrong=!:> nobody() <:!=:!
+!:( bad(a b)
+):!
+!:( both(a)
+  a
+  b
+):!
+!:=wrong=!:> both(1) <:!=:!

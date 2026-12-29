@@ -1,0 +1,435 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Akuma Tenshi",
+  "scopeName": "text.akuten",
+  "fileTypes": [
+    "AKUTEN",
+    "akuten"
+  ],
+  "patterns": [
+    {
+      "include": "#fence"
+    },
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#block"
+    },
+    {
+      "include": "#statement"
+    },
+    {
+      "include": "#heading"
+    },
+    {
+      "include": "#task"
+    },
+    {
+      "include": "#entry"
+    },
+    {
+      "include": "#inline"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "^\\s*;;.*$",
+      "name": "comment.line.akuten"
+    },
+    "fence": {
+      "name": "markup.raw.block.akuten",
+      "begin": "^```.*$",
+      "end": "^```.*$"
+    },
+    "block": {
+      "patterns": [
+        {
+          "begin": "^\\s*(!:<)\\s*([A-Za-z_][A-Za-z0-9_.]*)(:)(sh|bash)\\s*$",
+          "end": "^\\s*(>:!)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            },
+            "2": {
+              "name": "variable.other.akuten"
+            },
+            "3": {
+              "name": "keyword.operator.akuten"
+            },
+            "4": {
+              "name": "entity.name.type.akuten"
+            }
+          },
+          "endCaptures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            }
+          },
+          "contentName": "meta.embedded.shell.akuten",
+          "patterns": [
+            {
+              "include": "source.shell"
+            }
+          ]
+        },
+        {
+          "begin": "^\\s*(!:<)\\s*([A-Za-z_][A-Za-z0-9_.]*)(:)(python|py)\\s*$",
+          "end": "^\\s*(>:!)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            },
+            "2": {
+              "name": "variable.other.akuten"
+            },
+            "3": {
+              "name": "keyword.operator.akuten"
+            },
+            "4": {
+              "name": "entity.name.type.akuten"
+            }
+          },
+          "endCaptures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            }
+          },
+          "contentName": "meta.embedded.python.akuten",
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        },
+        {
+          "begin": "^\\s*(!:<)\\s*([A-Za-z_][A-Za-z0-9_.]*)(:)([A-Za-z0-9_+.\\-]+)\\s*$",
+          "end": "^\\s*(>:!)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            },
+            "2": {
+              "name": "variable.other.akuten"
+            },
+            "3": {
+              "name": "keyword.operator.akuten"
+            },
+            "4": {
+              "name": "entity.name.type.akuten"
+            }
+          },
+          "endCaptures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "include": "#statement"
+            },
+            {
+              "include": "#entry"
+            },
+            {
+              "include": "#call"
+            },
+            {
+              "include": "#reference"
+            }
+          ]
+        }
+      ]
+    },
+    "statement": {
+      "patterns": [
+        {
+          "begin": "^\\s*([!|]:\\?)",
+          "end": "$",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#string"
+            },
+            {
+              "include": "#reference"
+            },
+            {
+              "match": "[=!<>]=|&&|\\|\\||[<>]|!(?!:)",
+              "name": "keyword.operator.akuten"
+            },
+            {
+              "match": "\\b[0-9]+(\\.[0-9]+)?\\b",
+              "name": "constant.numeric.akuten"
+            }
+          ]
+        },
+        {
+          "match": "^\\s*(!:@)\\s*(.*?)\\s+(in)\\s+(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            },
+            "2": {
+              "name": "variable.other.akuten"
+            },
+            "3": {
+              "name": "keyword.operator.akuten"
+            },
+            "4": {
+              "name": "constant.other.reference.akuten"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(!:\\()\\s*([A-Za-z_][A-Za-z0-9_.]*)\\s*(\\()(.*)(\\))\\s*$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            },
+            "2": {
+              "name": "entity.name.function.akuten"
+            },
+            "3": {
+              "name": "punctuation.akuten"
+            },
+            "4": {
+              "name": "variable.parameter.akuten"
+            },
+            "5": {
+              "name": "punctuation.akuten"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(!:\\{)\\s*([A-Za-z_][A-Za-z0-9_.]*)?\\s*(=)?\\s*$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            },
+            "2": {
+              "name": "variable.other.akuten"
+            },
+            "3": {
+              "name": "keyword.control.mark.akuten"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([?@)}]:!)\\s*$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            }
+          }
+        }
+      ]
+    },
+    "heading": {
+      "name": "markup.heading.akuten entity.name.section.akuten",
+      "begin": "^#{1,6} ",
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#inline"
+        }
+      ]
+    },
+    "task": {
+      "patterns": [
+        {
+          "match": "^\\s*(- \\[[xX]\\])",
+          "captures": {
+            "1": {
+              "name": "markup.inserted.akuten"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(- \\[ \\])",
+          "captures": {
+            "1": {
+              "name": "keyword.other.task.akuten"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(-) ",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.akuten"
+            }
+          }
+        }
+      ]
+    },
+    "entry": {
+      "match": "^\\s+(.+?)\\s(->)\\s(.*)$",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#call"
+            },
+            {
+              "include": "#reference"
+            }
+          ]
+        },
+        "2": {
+          "name": "keyword.operator.akuten"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#call"
+            },
+            {
+              "include": "#reference"
+            }
+          ]
+        }
+      }
+    },
+    "inline": {
+      "patterns": [
+        {
+          "match": "`[^`]+`",
+          "name": "markup.inline.raw.akuten"
+        },
+        {
+          "match": "!:=[A-Za-z_][A-Za-z0-9_.]*=:!|!:\\$[A-Za-z_][A-Za-z0-9_.]*\\$:!",
+          "name": "constant.other.reference.akuten"
+        },
+        {
+          "match": "(!:=)([A-Za-z_][A-Za-z0-9_.]*)(=)(.*?)(=:!)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            },
+            "2": {
+              "name": "variable.other.akuten"
+            },
+            "3": {
+              "name": "keyword.control.mark.akuten"
+            },
+            "4": {
+              "name": "string.unquoted.akuten",
+              "patterns": [
+                {
+                  "include": "#reference"
+                },
+                {
+                  "include": "#call"
+                }
+              ]
+            },
+            "5": {
+              "name": "keyword.control.mark.akuten"
+            }
+          }
+        },
+        {
+          "match": "(!:\\.)([A-Za-z_][A-Za-z0-9_.]*)(=)(.*?)(\\.:!)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.mark.akuten"
+            },
+            "2": {
+              "name": "variable.other.akuten"
+            },
+            "3": {
+              "name": "keyword.control.mark.akuten"
+            },
+            "4": {
+              "name": "string.unquoted.akuten",
+              "patterns": [
+                {
+                  "include": "#reference"
+                },
+                {
+                  "include": "#call"
+                }
+              ]
+            },
+            "5": {
+              "name": "keyword.control.mark.akuten"
+            }
+          }
+        },
+        {
+          "include": "#call"
+        },
+        {
+          "match": "!?\\[([^\\]]*)\\]\\(([^)]*)\\)",
+          "captures": {
+            "1": {
+              "name": "string.other.link.title.akuten"
+            },
+            "2": {
+              "name": "markup.underline.link.akuten"
+            }
+          }
+        },
+        {
+          "match": "https?://[^\\s\\]<>()\\\"]+",
+          "name": "markup.underline.link.akuten"
+        },
+        {
+          "match": "(?<![^\\s(])@[\\w-]+",
+          "name": "entity.name.tag.akuten"
+        }
+      ]
+    },
+    "call": {
+      "begin": "(!:>)\\s*([A-Za-z_][A-Za-z0-9_.]*)?",
+      "end": "(<:!)|$",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.mark.akuten"
+        },
+        "2": {
+          "name": "entity.name.function.akuten"
+        }
+      },
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.mark.akuten"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#reference"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.akuten",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "match": "\\\\[\\\"\\\\]",
+          "name": "constant.character.escape.akuten"
+        },
+        {
+          "include": "#reference"
+        }
+      ]
+    },
+    "reference": {
+      "match": "!:=[A-Za-z_][A-Za-z0-9_.]*=:!|!:\\$[A-Za-z_][A-Za-z0-9_.]*\\$:!|\\$\\{\\w+\\}|\\$\\w+",
+      "name": "constant.other.reference.akuten"
+    }
+  }
+}

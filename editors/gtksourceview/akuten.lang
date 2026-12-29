@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GNOME Text Editor, gedit and everything else that uses GtkSourceView -->
+<language id="akuten" name="Akuma Tenshi" version="2.0" section="Markup">
+  <metadata>
+    <property name="mimetypes">text/x-akuten</property>
+    <property name="globs">*.AKUTEN;*.akuten</property>
+    <property name="line-comment-start">;;</property>
+  </metadata>
+
+  <styles>
+    <style id="mark" name="Mark" map-to="def:keyword"/>
+    <style id="name" name="Name" map-to="def:identifier"/>
+    <style id="value" name="Value" map-to="def:string"/>
+    <style id="reference" name="Reference" map-to="def:constant"/>
+    <style id="kind" name="Kind" map-to="def:type"/>
+    <style id="function" name="Function" map-to="def:function"/>
+    <style id="operator" name="Operator" map-to="def:operator"/>
+    <style id="comment" name="Comment" map-to="def:comment"/>
+    <style id="heading" name="Heading" map-to="def:heading"/>
+    <style id="code" name="Code" map-to="def:inline-code"/>
+    <style id="tag" name="Tag" map-to="def:preprocessor"/>
+    <style id="link" name="Link" map-to="def:link-destination"/>
+    <style id="task" name="Open task" map-to="def:warning"/>
+  </styles>
+
+  <definitions>
+    <define-regex id="n">[A-Za-z_][A-Za-z0-9_.]*</define-regex>
+
+    <context id="comment" style-ref="comment"><match>^\s*;;.*$</match></context>
+    <context id="fence" style-ref="code"><start>^```.*$</start><end>^```.*$</end></context>
+    <context id="reference" style-ref="reference">
+      <match>!:=\%{n}=:!|!:\$\%{n}\$:!|\$\{\w+\}|\$\w+</match>
+    </context>
+    <context id="strict" style-ref="reference"><match>!:=\%{n}=:!|!:\$\%{n}\$:!</match></context>
+    <context id="string" style-ref="value" end-at-line-end="true">
+      <start>"</start><end>"</end>
+      <include>
+        <context id="escape" style-ref="reference"><match>\\["\\]</match></context>
+        <context ref="reference"/>
+      </include>
+    </context>
+    <context id="call" end-at-line-end="true">
+      <start>(!:&gt;)\s*(\%{n})?</start><end>&lt;:!</end>
+      <include>
+        <context sub-pattern="1" where="start" style-ref="mark"/>
+        <context sub-pattern="2" where="start" style-ref="function"/>
+        <context sub-pattern="0" where="end" style-ref="mark"/>
+        <context ref="string"/>
+        <context ref="reference"/>
+      </include>
+    </context>
+    <context id="variable" style-ref="value" style-inside="true" end-at-line-end="true">
+      <start>(!:=)(\%{n})(=)(?=.*=:!)</start><end>=:!</end>
+      <include>
+        <context sub-pattern="1" where="start" style-ref="mark"/>
+        <context sub-pattern="2" where="start" style-ref="name"/>
+        <context sub-pattern="3" where="start" style-ref="mark"/>
+        <context sub-pattern="0" where="end" style-ref="mark"/>
+        <context ref="call"/>
+        <context ref="reference"/>
+      </include>
+    </context>
+    <context id="list" style-ref="value" style-inside="true" end-at-line-end="true">
+      <start>(!:\.)(\%{n})(=)(?=.*\.:!)</start><end>\.:!</end>
+      <include>
+        <context sub-pattern="1" where="start" style-ref="mark"/>
+        <context sub-pattern="2" where="start" style-ref="name"/>
+        <context sub-pattern="3" where="start" style-ref="mark"/>
+        <context sub-pattern="0" where="end" style-ref="mark"/>
+        <context ref="call"/>
+        <context ref="reference"/>
+      </include>
+    </context>
+    <context id="arrow" end-at-line-end="true">
+      <start>-&gt;</start>
+      <include>
+        <context sub-pattern="0" where="start" style-ref="operator"/>
+        <context ref="call"/>
+        <context ref="reference"/>
+      </include>
+    </context>
+
+    <context id="condition" end-at-line-end="true">
+      <start>^\s*([!|]:\?)</start>
+      <include>
+        <context sub-pattern="1" where="start" style-ref="mark"/>
+        <context ref="string"/>
+        <context ref="reference"/>
+        <context id="compare" style-ref="operator"><match>[=!&lt;&gt;]=|&amp;&amp;|\|\||[&lt;&gt;]|!(?!:)</match></context>
+      </include>
+    </context>
+    <context id="loop">
+      <match>^\s*(!:@)\s*(.*?)\s+(in)\s+(.*)$</match>
+      <include>
+        <context sub-pattern="1" style-ref="mark"/>
+        <context sub-pattern="2" style-ref="name"/>
+        <context sub-pattern="3" style-ref="operator"/>
+        <context sub-pattern="4" style-ref="reference"/>
+      </include>
+    </context>
+    <context id="definition">
+      <match>^\s*(!:\()\s*(\%{n})\s*\((.*)\)\s*$</match>
+      <include>
+        <context sub-pattern="1" style-ref="mark"/>
+        <context sub-pattern="2" style-ref="function"/>
+        <context sub-pattern="3" style-ref="name"/>
+      </include>
+    </context>
+    <context id="map">
+      <match>^\s*(!:\{)\s*(\%{n})?\s*(=)?\s*$</match>
+      <include>
+        <context sub-pattern="1" style-ref="mark"/>
+        <context sub-pattern="2" style-ref="name"/>
+        <context sub-pattern="3" style-ref="mark"/>
+      </include>
+    </context>
+    <context id="end" style-ref="mark"><match>^\s*[?@)}]:!\s*$</match></context>
+    <context id="statements">
+      <include>
+        <context ref="condition"/>
+        <context ref="loop"/>
+        <context ref="definition"/>
+        <context ref="map"/>
+        <context ref="end"/>
+      </include>
+    </context>
+
+    <!-- The code of functions has no colors, as the end of the block gets lost in the rules of other languages -->
+    <context id="code-block">
+      <start>^\s*(!:&lt;)\s*(\%{n}):(sh|bash|python|py)\s*$</start><end>^\s*&gt;:!\s*$</end>
+      <include>
+        <context sub-pattern="1" where="start" style-ref="mark"/>
+        <context sub-pattern="2" where="start" style-ref="name"/>
+        <context sub-pattern="3" where="start" style-ref="kind"/>
+        <context sub-pattern="0" where="end" style-ref="mark"/>
+      </include>
+    </context>
+    <context id="block">
+      <start>^\s*(!:&lt;)\s*(\%{n}):([A-Za-z0-9_+.\-]+)\s*$</start><end>^\s*&gt;:!\s*$</end>
+      <include>
+        <context sub-pattern="1" where="start" style-ref="mark"/>
+        <context sub-pattern="2" where="start" style-ref="name"/>
+        <context sub-pattern="3" where="start" style-ref="kind"/>
+        <context sub-pattern="0" where="end" style-ref="mark"/>
+        <context ref="comment"/>
+        <context ref="statements"/>
+        <context ref="arrow"/>
+        <context ref="call"/>
+        <context ref="reference"/>
+      </include>
+    </context>
+
+    <context id="inline">
+      <include>
+        <context id="span" style-ref="code"><match>`[^`]+`</match></context>
+        <context ref="strict"/>
+        <context ref="variable"/>
+        <context ref="list"/>
+        <context ref="call"/>
+        <context id="link" style-ref="link"><match>!?\[[^\]]*\]\([^)]*\)|https?://[^\s\]&lt;&gt;()"]+</match></context>
+        <context id="tag" style-ref="tag"><match>(?&lt;![^\s(])@[\w-]+</match></context>
+      </include>
+    </context>
+    <context id="heading" style-ref="heading" end-at-line-end="true">
+      <start>^#{1,6} </start>
+      <include><context ref="inline"/></include>
+    </context>
+    <context id="done" style-ref="value"><match>^\s*- \[[xX]\]</match></context>
+    <context id="todo" style-ref="task"><match>^\s*- \[ \]</match></context>
+    <context id="bullet" style-ref="operator"><match>^\s*-(?= )</match></context>
+
+    <context id="akuten" class="no-spell-check">
+      <include>
+        <context ref="fence"/>
+        <context ref="comment"/>
+        <context ref="code-block"/>
+        <context ref="block"/>
+        <context ref="statements"/>
+        <context ref="heading"/>
+        <context ref="done"/>
+        <context ref="todo"/>
+        <context ref="bullet"/>
+        <context ref="arrow"/>
+        <context ref="inline"/>
+      </include>
+    </context>
+  </definitions>
+</language>

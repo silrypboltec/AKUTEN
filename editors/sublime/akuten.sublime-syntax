@@ -1,0 +1,152 @@
+%YAML 1.2
+---
+# Sublime Text and bat
+name: Akuma Tenshi
+file_extensions: [AKUTEN, akuten]
+first_line_match: ^;; AKUTEN
+scope: text.akuten
+
+variables:
+  name: '[A-Za-z_][A-Za-z0-9_.]*'
+
+contexts:
+  main:
+    - match: ^```.*$
+      scope: markup.raw.block.akuten
+      push: fence
+    - include: comment
+    - match: ^\s*(!:<)\s*({{name}})(:)(sh|bash)\s*$
+      captures: {1: keyword.control.mark.akuten, 2: variable.other.akuten, 3: keyword.operator.akuten, 4: entity.name.type.akuten}
+      push: scope:source.shell.bash
+      with_prototype: [{match: '^\s*(?=>:!\s*$)', pop: true}]
+    - match: ^\s*(!:<)\s*({{name}})(:)(python|py)\s*$
+      captures: {1: keyword.control.mark.akuten, 2: variable.other.akuten, 3: keyword.operator.akuten, 4: entity.name.type.akuten}
+      push: scope:source.python
+      with_prototype: [{match: '^\s*(?=>:!\s*$)', pop: true}]
+    - match: ^\s*(!:<)\s*({{name}})(:)([A-Za-z0-9_+.-]+)\s*$
+      captures: {1: keyword.control.mark.akuten, 2: variable.other.akuten, 3: keyword.operator.akuten, 4: entity.name.type.akuten}
+      push: block
+    - match: ^\s*(>:!)\s*$
+      captures: {1: keyword.control.mark.akuten}
+    - include: statements
+    - match: '^#{1,6} '
+      scope: markup.heading.akuten
+      push:
+        - meta_scope: markup.heading.akuten
+        - match: $
+          pop: true
+        - include: inline
+    - match: ^\s*(- \[[xX]\])
+      captures: {1: markup.inserted.akuten}
+    - match: ^\s*(- \[ \])
+      captures: {1: keyword.other.task.akuten}
+    - match: '^\s*(-) '
+      captures: {1: keyword.operator.akuten}
+    - include: arrow
+    - include: inline
+
+  fence:
+    - meta_scope: markup.raw.block.akuten
+    - match: ^```.*$
+      pop: true
+
+  comment:
+    - match: ^\s*;;.*$
+      scope: comment.line.akuten
+
+  block:
+    - match: ^\s*(>:!)\s*$
+      captures: {1: keyword.control.mark.akuten}
+      pop: true
+    - include: comment
+    - include: statements
+    - include: arrow
+    - include: call
+    - include: reference
+
+  arrow:
+    - match: (?<=\s)->(?=\s)
+      scope: keyword.operator.akuten
+      push:
+        - match: $
+          pop: true
+        - include: call
+        - include: reference
+
+  statements:
+    - match: ^\s*([!|]:\?)
+      captures: {1: keyword.control.mark.akuten}
+      push:
+        - match: $
+          pop: true
+        - include: string
+        - include: reference
+        - match: '[=!<>]=|&&|\|\||[<>]|!(?!:)'
+          scope: keyword.operator.akuten
+        - match: \b[0-9]+(\.[0-9]+)?\b
+          scope: constant.numeric.akuten
+    - match: ^\s*(!:@)\s*(.*?)\s+(in)\s+(.*)$
+      captures: {1: keyword.control.mark.akuten, 2: variable.other.akuten, 3: keyword.operator.akuten, 4: constant.other.reference.akuten}
+    - match: ^\s*(!:\()\s*({{name}})\s*\((.*)\)\s*$
+      captures: {1: keyword.control.mark.akuten, 2: entity.name.function.akuten, 3: variable.parameter.akuten}
+    - match: ^\s*(!:\{)\s*({{name}})?\s*(=)?\s*$
+      captures: {1: keyword.control.mark.akuten, 2: variable.other.akuten, 3: keyword.control.mark.akuten}
+    - match: '^\s*([?@)}]:!)\s*$'
+      captures: {1: keyword.control.mark.akuten}
+
+  inline:
+    - match: '`[^`]+`'
+      scope: markup.inline.raw.akuten
+    - match: '!:={{name}}=:!|!:\${{name}}\$:!'
+      scope: constant.other.reference.akuten
+    - match: (!:=)({{name}})(=)(?=.*=:!)
+      captures: {1: keyword.control.mark.akuten, 2: variable.other.akuten, 3: keyword.control.mark.akuten}
+      push:
+        - meta_content_scope: string.unquoted.akuten
+        - match: =:!
+          scope: keyword.control.mark.akuten
+          pop: true
+        - include: call
+        - include: reference
+    - match: (!:\.)({{name}})(=)(?=.*\.:!)
+      captures: {1: keyword.control.mark.akuten, 2: variable.other.akuten, 3: keyword.control.mark.akuten}
+      push:
+        - meta_content_scope: string.unquoted.akuten
+        - match: \.:!
+          scope: keyword.control.mark.akuten
+          pop: true
+        - include: call
+        - include: reference
+    - include: call
+    - match: '!?\[([^\]]*)\]\(([^)]*)\)'
+      captures: {1: string.other.link.title.akuten, 2: markup.underline.link.akuten}
+    - match: 'https?://[^\s\]<>()"]+'
+      scope: markup.underline.link.akuten
+    - match: '(?<![^\s(])@[\w-]+'
+      scope: entity.name.tag.akuten
+
+  call:
+    - match: (!:>)\s*({{name}})?
+      captures: {1: keyword.control.mark.akuten, 2: entity.name.function.akuten}
+      push:
+        - match: <:!
+          scope: keyword.control.mark.akuten
+          pop: true
+        - match: $
+          pop: true
+        - include: string
+        - include: reference
+
+  string:
+    - match: '"'
+      push:
+        - meta_scope: string.quoted.double.akuten
+        - match: '"|$'
+          pop: true
+        - match: \\["\\]
+          scope: constant.character.escape.akuten
+        - include: reference
+
+  reference:
+    - match: '!:={{name}}=:!|!:\${{name}}\$:!|\$\{\w+\}|\$\w+'
+      scope: constant.other.reference.akuten

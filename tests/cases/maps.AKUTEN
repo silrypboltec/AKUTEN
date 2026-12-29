@@ -1,0 +1,41 @@
+!:=accent=#89b4fa=:!
+!:{ theme =
+  ;; a comment
+  bg     -> #1e1e2e
+  accent -> $accent
+  deep.x -> 1
+  !:? 1
+  yes    -> 1
+  ?:!
+}:!
+!:{ theme
+  bg -> #000000
+}:!
+!:=theme.new=added=:!
+!:.theme.fonts=Mono, accent.:!
+!:{ bar =
+  height -> 28
+  hight  -> 3
+}:!
+!:{ empty = 
+}:!
+!:=a=!:$theme.bg$:!, !:$theme.accent$:!=:!
+!:=b=$theme=:!
+!:< k:keys
+  !:@ key, value in theme
+    !:$key$:! -> !:$value$:!
+  @:!
+  !:@ key in theme
+    only -> !:$key$:!
+  @:!
+>:!
+!:{ bad =
+  no arrow
+  a b -> 1
+  c -> 1
+}:!
+!:{ worse = 1
+}:!
+!:{ not.mine =
+  x -> 1
+}:!

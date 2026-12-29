@@ -1,0 +1,53 @@
+;; AKUTEN 2
+# Everything in one file @example
+A document with !:=accent=#ff5c7a=:!, a `code span`, and https://nixos.org to visit.
+
+- [x] conditions
+- [ ] more ideas
+
+## Values
+!:.workspaces=1, 2, 3.:!
+!:=path=$HOME/bin=:!
+
+!:{ theme =
+  bg     -> #1d1723
+  accent -> $accent
+}:!
+The background is !:=theme.bg=:!.
+
+## Conditions
+!:? $OS == "linux" && $workspaces != ""
+  !:=opener=xdg-open=:!
+|:? $OS == "darwin"
+  !:=opener=open=:!
+|:?
+  !:=opener=echo=:!
+?:!
+
+## Functions
+!:( launch(app, workspace)
+  Super + !:$workspace$:! -> run $app on $workspace
+):!
+
+!:( bold(text)
+  **!:$text$:!**
+):!
+This is !:> bold("very, very") <:! important.
+
+## Loops, inside of a block
+!:< apps:keys
+  ;; one line for each workspace
+  !:@ ws in workspaces
+    Super + Shift + $ws -> move to workspace $ws
+  @:!
+  !:> launch("firefox", 2) <:!
+>:!
+
+!:< greet:sh
+  if [ -n "$opener" ]; then echo "hello from ${theme[accent]}"; fi
+>:!
+And a program says: !:=greet=:!
+
+```
+!:=nothing in here is read=:!
+```

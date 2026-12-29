@@ -1,36 +1,53 @@
-;; AKUTEN 1
+;; AKUTEN 2
 # Akuma Tenshi
 The package of this project, written in its own language. default.nix builds it.
 
 !:=pname=Akuma=:!
-!:=version=0.6.0=:!
+!:=version=0.7.0=:!
 !:=src=./.=:!
-!:=meta.description=悪魔: File Archetype for Tenshi=:!
-!:=meta.mainProgram=akuten=:!
+!:{ meta =
+  description -> 悪魔: File Archetype for Tenshi
+  license     -> gpl3Plus
+  mainProgram -> akuten
+}:!
 !:.meta.maintainers=narraty.:!
-!:=meta.license=gpl3Plus=:!
-!:.buildInputs=python3.:!
 
-!:=dontBuild=true=:!
 !:=doCheck=true=:!
 !:.nativeCheckInputs=python3.:!
 
 !:< checkPhase:sh
   runHook preCheck
-  python3 tests/test_akuten.py
+  make check
   runHook postCheck
 >:!
 
 !:< installPhase:sh
   runHook preInstall
-  install -Dm755 akuten.py $out/bin/akuten
+  install -Dm755 build/akuten $out/bin/akuten
+  install -Dm644 build/libakuten.a $out/lib/libakuten.a
+  install -Dm644 src/akuten.h $out/include/akuten.h
   install -Dm644 share/akuten.xml $out/share/mime/packages/akuten.xml
   install -Dm644 share/akuma.svg $out/share/icons/hicolor/scalable/mimetypes/text-x-akuten.svg
   install -Dm644 share/template.AKUTEN $out/share/templates/.source/Untitled.AKUTEN
   install -Dm644 share/akuma-tenshi.desktop $out/share/templates/akuma-tenshi.desktop
   install -Dm644 share/eza-theme.yml $out/share/eza/theme.yml
-  install -Dm644 -t $out/share/emacs/site-lisp emacs/*.el
   install -Dm644 -t $out/share/doc/akuma README.md SPEC.md
   cp -r examples $out/share/doc/akuma/examples
+
+  # Editors look for these places by themselves
+  install -Dm644 -t $out/share/emacs/site-lisp editors/emacs/*.el
+  mkdir -p $out/share/nvim/site $out/share/vscode/extensions
+  cp -r editors/vim/* $out/share/nvim/site
+  cp -r editors/vscode $out/share/vscode/extensions/akuma.akuten
+  install -Dm644 -t $out/share/org.kde.syntax-highlighting/syntax editors/kate/akuten.xml
+  install -Dm644 -t $out/share/org.kde.syntax-highlighting/themes editors/kate/akuma.theme
+  for version in 4 5; do
+    install -Dm644 -t $out/share/gtksourceview-$version/language-specs editors/gtksourceview/akuten.lang
+    install -Dm644 -t $out/share/gtksourceview-$version/styles editors/gtksourceview/akuma.xml
+  done
+  install -Dm644 -t $out/share/nano editors/nano/akuten.nanorc
+  install -Dm644 -t $out/share/bat/syntaxes editors/sublime/akuten.sublime-syntax
+  install -Dm644 -t $out/share/bat/themes editors/sublime/Akuma.tmTheme
+  install -Dm644 -t $out/share/kitty/themes editors/kitty/akuma.conf
   runHook postInstall
 >:!

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>name</key><string>Akuma</string>
+<key>settings</key>
+<array>
+<dict><key>settings</key><dict><key>background</key><string>#1d1723</string><key>foreground</key><string>#e8dff0</string><key>caret</key><string>#ff5c7a</string><key>selection</key><string>#4a3a5c</string><key>lineHighlight</key><string>#2b2233</string><key>gutterForeground</key><string>#a294b5</string><key>invisibles</key><string>#4a3a5c</string></dict></dict>
+<dict><key>name</key><string>Comments</string><key>scope</key><string>comment, punctuation.definition.comment</string><key>settings</key><dict><key>foreground</key><string>#a294b5</string><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>Marks of AKUTEN, tags of markup</string><key>scope</key><string>keyword.control.mark, entity.name.tag, invalid</string><key>settings</key><dict><key>foreground</key><string>#ff5c7a</string></dict></dict>
+<dict><key>name</key><string>Names</string><key>scope</key><string>variable, support.variable, entity.other.attribute-name</string><key>settings</key><dict><key>foreground</key><string>#8fb4ff</string></dict></dict>
+<dict><key>name</key><string>Values</string><key>scope</key><string>string, markup.inserted</string><key>settings</key><dict><key>foreground</key><string>#9fd89a</string></dict></dict>
+<dict><key>name</key><string>References, constants</string><key>scope</key><string>constant, support.constant, variable.language</string><key>settings</key><dict><key>foreground</key><string>#7fd6d0</string></dict></dict>
+<dict><key>name</key><string>Kinds, types</string><key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class, storage.type</string><key>settings</key><dict><key>foreground</key><string>#c9a0ff</string></dict></dict>
+<dict><key>name</key><string>Functions</string><key>scope</key><string>entity.name.function, support.function</string><key>settings</key><dict><key>foreground</key><string>#f2c572</string></dict></dict>
+<dict><key>name</key><string>Operators, keywords</string><key>scope</key><string>keyword, keyword.operator, storage.modifier, entity.name.tag.akuten</string><key>settings</key><dict><key>foreground</key><string>#ffa066</string></dict></dict>
+<dict><key>name</key><string>Headings</string><key>scope</key><string>markup.heading, entity.name.section</string><key>settings</key><dict><key>foreground</key><string>#c9a0ff</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Code</string><key>scope</key><string>markup.inline.raw, markup.raw.block</string><key>settings</key><dict><key>foreground</key><string>#a294b5</string></dict></dict>
+<dict><key>name</key><string>Links</string><key>scope</key><string>markup.underline.link, string.other.link</string><key>settings</key><dict><key>foreground</key><string>#7fd6d0</string><key>fontStyle</key><string>underline</string></dict></dict>
+<dict><key>name</key><string>Removed</string><key>scope</key><string>markup.deleted</string><key>settings</key><dict><key>foreground</key><string>#ff5c7a</string></dict></dict>
+</array>
+</dict>
+</plist>

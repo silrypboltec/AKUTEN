@@ -13,6 +13,7 @@
     "after": "1"
   },
   "lists": {},
+  "maps": {},
   "functions": {
     "run": {
       "language": "sh",

@@ -1,0 +1,30 @@
+## Akuma Tenshi. Later rules win. nano only takes colors of three digits, so these are close to
+## the palette but not the same. They need nano 7 and a terminal with 256 colors.
+syntax "akuten" "\.[aA][kK][uU][tT][eE][nN]$"
+header "^;; AKUTEN"
+comment ";;"
+
+color bold,#C9F "^#{1,6} .*$"
+color #F96 "(^|[[:space:](])@[[:alnum:]_-]+"
+color #F96 "^[[:space:]]*- (\[ \])?"
+color #9D9 "^[[:space:]]*- \[[xX]\]"
+color #7DC "https?://[^] <>()\"]+" "!?\[[^]]*\]\([^)]*\)"
+color #F96 "[[:space:]]->[[:space:]]"
+
+## Variables and lists: value, name, marks
+color #9D9 "!:[=.][A-Za-z_][A-Za-z0-9_.]*=[^!]*[=.]:!"
+color #8BF "!:[=.][A-Za-z_][A-Za-z0-9_.]*="
+color bold,#F57 "!:[=.]" "[=.]:!"
+
+## Statements
+color #C9F "^[[:space:]]*!:<.*$"
+color #8BF "^[[:space:]]*!:<[^:]*" "^[[:space:]]*!:[@{].*$"
+color #F96 "^[[:space:]]*[!|]:\?.*(==|!=|<=|>=|&&|\|\||<|>)"
+color #EC7 "!:[(>][[:space:]]*[A-Za-z0-9_.]*"
+color #9D9 "\"([^\"\\]|\\.)*\""
+color bold,#F57 "!:[<@{(>]" "[!|]:\?" "^[[:space:]]*[]>?@)}]:!" "<:!"
+
+color #7DC "\$\{?[A-Za-z0-9_]+\}?" "!:=[A-Za-z_][A-Za-z0-9_.]*=:!" "!:\$[A-Za-z_][A-Za-z0-9_.]*\$:!"
+color #A9B "`[^`]+`"
+color #A9B start="^```" end="^```"
+color italic,#A9B "^[[:space:]]*;;.*$"

@@ -1,0 +1,100 @@
+{
+  "options": {},
+  "vars": {
+    "one": "first",
+    "text": "x, y",
+    "v_first": "<first>",
+    "v_2": "<2>",
+    "v_": "a name that is not finished",
+    "after": "1"
+  },
+  "lists": {
+    "list": [
+      "first",
+      "2",
+      "$later"
+    ]
+  },
+  "maps": {},
+  "functions": {
+    "fn_x": {
+      "language": "sh",
+      "body": "  echo x !:$one$:! $n\n"
+    },
+    "fn_y": {
+      "language": "sh",
+      "body": "  echo y !:$one$:! $n\n"
+    }
+  },
+  "blocks": {
+    "all": {
+      "kind": "keys",
+      "file": "loops.AKUTEN",
+      "line": 8,
+      "entries": [
+        {
+          "line": 11,
+          "key": "a first",
+          "value": "`first` first"
+        },
+        {
+          "line": 15,
+          "key": "b y",
+          "value": "first"
+        },
+        {
+          "line": 11,
+          "key": "a 2",
+          "value": "`2` 2"
+        },
+        {
+          "line": 15,
+          "key": "b y",
+          "value": "first"
+        },
+        {
+          "line": 11,
+          "key": "a $later",
+          "value": "`$later` $later"
+        },
+        {
+          "line": 15,
+          "key": "b y",
+          "value": "first"
+        }
+      ]
+    }
+  },
+  "errors": [
+    {
+      "file": "loops.AKUTEN",
+      "line": 5,
+      "message": "expected !:=name=value=:! or !:.name=item, item.:!: !:=v_$later=<$later>=:!"
+    },
+    {
+      "file": "loops.AKUTEN",
+      "line": 25,
+      "message": "list is not a map, so it has no keys"
+    },
+    {
+      "file": "loops.AKUTEN",
+      "line": 28,
+      "message": "nothing is called nobody up to here"
+    },
+    {
+      "file": "loops.AKUTEN",
+      "line": 31,
+      "message": "expected !:@ name in list, or !:@ key, value in map"
+    },
+    {
+      "file": "loops.AKUTEN",
+      "line": 33,
+      "message": "nothing begins that this could belong to"
+    },
+    {
+      "file": "loops.AKUTEN",
+      "line": 37,
+      "message": "no line with ?:! ends this"
+    }
+  ]
+}

@@ -19,6 +19,7 @@
     "pair": "a, b"
   },
   "lists": {},
+  "maps": {},
   "functions": {
     "f": {
       "language": "sh",

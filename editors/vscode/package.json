@@ -1,0 +1,33 @@
+{
+  "name": "akuten",
+  "displayName": "Akuma Tenshi",
+  "description": "Colors and a theme for .AKUTEN files",
+  "version": "0.7.0",
+  "publisher": "akuma",
+  "license": "GPL-3.0-or-later",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Programming Languages", "Themes"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "akuten",
+        "aliases": ["Akuma Tenshi", "AKUTEN"],
+        "extensions": [".AKUTEN", ".akuten"],
+        "firstLine": "^;; AKUTEN",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "akuten",
+        "scopeName": "text.akuten",
+        "path": "./syntaxes/akuten.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.shell.akuten": "shellscript",
+          "meta.embedded.python.akuten": "python"
+        }
+      }
+    ],
+    "themes": [{ "label": "Akuma", "uiTheme": "vs-dark", "path": "./themes/akuma-color-theme.json" }]
+  }
+}

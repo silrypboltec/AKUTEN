@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language [
+  <!ENTITY name "[A-Za-z_][A-Za-z0-9_.]*">
+  <!ENTITY ref "!:=&name;=:!|!:\$&name;\$:!">
+]>
+<!-- Kate, KWrite, KDevelop and everything else that uses KSyntaxHighlighting -->
+<language name="Akuma Tenshi" section="Markup" version="1" kateversion="5.62" extensions="*.AKUTEN;*.akuten" mimetype="text/x-akuten" license="GPL-3.0-or-later">
+  <highlighting>
+    <contexts>
+      <context name="Document" attribute="Text" lineEndContext="#stay">
+        <RegExpr String="^```" attribute="Code" context="Fence" column="0"/>
+        <IncludeRules context="Comments"/>
+        <RegExpr String="^\s*!:&lt;(?=\s*&name;:(sh|bash)\s*$)" attribute="Mark" context="ShellHeader" beginRegion="block"/>
+        <RegExpr String="^\s*!:&lt;(?=\s*&name;:(python|py)\s*$)" attribute="Mark" context="PythonHeader" beginRegion="block"/>
+        <RegExpr String="^\s*!:&lt;" attribute="Mark" context="BlockHeader" beginRegion="block"/>
+        <IncludeRules context="Statements"/>
+        <RegExpr String="^#{1,6} " attribute="Heading" context="Heading" column="0"/>
+        <RegExpr String="^\s*- \[[xX]\]" attribute="Done"/>
+        <RegExpr String="^\s*- \[ \]" attribute="Task"/>
+        <RegExpr String="^\s*-(?= )" attribute="Operator"/>
+        <IncludeRules context="Arrow"/>
+        <IncludeRules context="Inline"/>
+      </context>
+      <context name="Fence" attribute="Code" lineEndContext="#stay">
+        <RegExpr String="^```" attribute="Code" context="#pop" column="0"/>
+      </context>
+      <context name="Comments" attribute="Text" lineEndContext="#stay">
+        <RegExpr String="^\s*;;.*$" attribute="Comment"/>
+      </context>
+      <context name="Heading" attribute="Heading" lineEndContext="#pop">
+        <IncludeRules context="Inline"/>
+      </context>
+
+      <context name="HeaderParts" attribute="Text" lineEndContext="#stay">
+        <RegExpr String="&name;(?=:)" attribute="Name"/>
+        <RegExpr String="[A-Za-z0-9_+.-]+(?=\s*$)" attribute="Kind"/>
+      </context>
+      <context name="BlockHeader" attribute="Text" lineEndContext="#pop!Block">
+        <IncludeRules context="HeaderParts"/>
+      </context>
+      <context name="ShellHeader" attribute="Text" lineEndContext="#pop!Shell">
+        <IncludeRules context="HeaderParts"/>
+      </context>
+      <context name="PythonHeader" attribute="Text" lineEndContext="#pop!Python">
+        <IncludeRules context="HeaderParts"/>
+      </context>
+      <context name="BlockEnd" attribute="Text" lineEndContext="#stay">
+        <RegExpr String="^\s*&gt;:!\s*$" attribute="Mark" context="#pop" endRegion="block"/>
+      </context>
+      <context name="Block" attribute="Text" lineEndContext="#stay">
+        <IncludeRules context="BlockEnd"/>
+        <IncludeRules context="Comments"/>
+        <IncludeRules context="Statements"/>
+        <IncludeRules context="Arrow"/>
+        <IncludeRules context="Calls"/>
+        <IncludeRules context="References"/>
+      </context>
+      <context name="Shell" attribute="Text" lineEndContext="#stay">
+        <IncludeRules context="BlockEnd"/>
+        <IncludeRules context="##Bash" includeAttrib="true"/>
+      </context>
+      <context name="Python" attribute="Text" lineEndContext="#stay">
+        <IncludeRules context="BlockEnd"/>
+        <IncludeRules context="##Python" includeAttrib="true"/>
+      </context>
+
+      <context name="Statements" attribute="Text" lineEndContext="#stay">
+        <RegExpr String="^\s*!:\?" attribute="Mark" context="Condition" beginRegion="if"/>
+        <RegExpr String="^\s*\|:\?" attribute="Mark" context="Condition"/>
+        <RegExpr String="^\s*!:@" attribute="Mark" context="Loop" beginRegion="loop"/>
+        <RegExpr String="^\s*!:\(" attribute="Mark" context="Definition" beginRegion="function"/>
+        <RegExpr String="^\s*!:\{" attribute="Mark" context="Map" beginRegion="map"/>
+        <RegExpr String="^\s*\?:!\s*$" attribute="Mark" endRegion="if"/>
+        <RegExpr String="^\s*@:!\s*$" attribute="Mark" endRegion="loop"/>
+        <RegExpr String="^\s*\):!\s*$" attribute="Mark" endRegion="function"/>
+        <RegExpr String="^\s*\}:!\s*$" attribute="Mark" endRegion="map"/>
+      </context>
+      <context name="Condition" attribute="Text" lineEndContext="#pop">
+        <DetectChar char="&quot;" attribute="Value" context="String"/>
+        <IncludeRules context="References"/>
+        <RegExpr String="[=!&lt;&gt;]=|&amp;&amp;|\|\||[&lt;&gt;]|!(?!:)" attribute="Operator"/>
+        <RegExpr String="\b[0-9]+(\.[0-9]+)?\b" attribute="Reference"/>
+      </context>
+      <context name="Loop" attribute="Text" lineEndContext="#pop">
+        <WordDetect String="in" attribute="Operator" context="LoopSource"/>
+        <RegExpr String="&name;" attribute="Name"/>
+      </context>
+      <context name="LoopSource" attribute="Reference" lineEndContext="#pop#pop"/>
+      <context name="Definition" attribute="Text" lineEndContext="#pop">
+        <RegExpr String="&name;(?=\s*\()" attribute="Function"/>
+        <RegExpr String="&name;" attribute="Name"/>
+      </context>
+      <context name="Map" attribute="Text" lineEndContext="#pop">
+        <RegExpr String="&name;" attribute="Name"/>
+        <DetectChar char="=" attribute="Mark"/>
+      </context>
+      <context name="Arrow" attribute="Text" lineEndContext="#stay">
+        <RegExpr String="(?&lt;=\s)-&gt;(?=\s)" attribute="Operator" context="Entry"/>
+      </context>
+      <context name="Entry" attribute="Text" lineEndContext="#pop">
+        <IncludeRules context="Calls"/>
+        <IncludeRules context="References"/>
+      </context>
+
+      <context name="Inline" attribute="Text" lineEndContext="#stay">
+        <RegExpr String="`[^`]+`" attribute="Code"/>
+        <RegExpr String="&ref;" attribute="Reference"/>
+        <RegExpr String="!:=(?=&name;=.*=:!)" attribute="Mark" context="VariableName"/>
+        <RegExpr String="!:\.(?=&name;=.*\.:!)" attribute="Mark" context="ListName"/>
+        <IncludeRules context="Calls"/>
+        <RegExpr String="!?\[[^\]]*\]\([^)]*\)|https?://[^\s\]&lt;&gt;()&quot;]+" attribute="Link"/>
+        <RegExpr String="(?&lt;![^\s(])@[\w-]+" attribute="Tag"/>
+      </context>
+      <context name="VariableName" attribute="Text" lineEndContext="#pop">
+        <RegExpr String="&name;" attribute="Name"/>
+        <DetectChar char="=" attribute="Mark" context="#pop!Variable"/>
+      </context>
+      <context name="Variable" attribute="Value" lineEndContext="#pop">
+        <StringDetect String="=:!" attribute="Mark" context="#pop"/>
+        <IncludeRules context="Calls"/>
+        <IncludeRules context="References"/>
+      </context>
+      <context name="ListName" attribute="Text" lineEndContext="#pop">
+        <RegExpr String="&name;" attribute="Name"/>
+        <DetectChar char="=" attribute="Mark" context="#pop!List"/>
+      </context>
+      <context name="List" attribute="Value" lineEndContext="#pop">
+        <StringDetect String=".:!" attribute="Mark" context="#pop"/>
+        <IncludeRules context="Calls"/>
+        <IncludeRules context="References"/>
+      </context>
+      <context name="Calls" attribute="Text" lineEndContext="#stay">
+        <StringDetect String="!:&gt;" attribute="Mark" context="Call"/>
+      </context>
+      <context name="Call" attribute="Text" lineEndContext="#pop">
+        <StringDetect String="&lt;:!" attribute="Mark" context="#pop"/>
+        <RegExpr String="&name;(?=\s*\()" attribute="Function"/>
+        <DetectChar char="&quot;" attribute="Value" context="String"/>
+        <IncludeRules context="References"/>
+      </context>
+      <context name="String" attribute="Value" lineEndContext="#pop">
+        <RegExpr String="\\[&quot;\\]" attribute="Reference"/>
+        <DetectChar char="&quot;" attribute="Value" context="#pop"/>
+        <IncludeRules context="References"/>
+      </context>
+      <context name="References" attribute="Text" lineEndContext="#stay">
+        <RegExpr String="&ref;|\$\{\w+\}|\$\w+" attribute="Reference"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Text" defStyleNum="dsNormal"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+      <itemData name="Mark" defStyleNum="dsControlFlow"/>
+      <itemData name="Name" defStyleNum="dsVariable" spellChecking="false"/>
+      <itemData name="Value" defStyleNum="dsString"/>
+      <itemData name="Reference" defStyleNum="dsConstant" spellChecking="false"/>
+      <itemData name="Kind" defStyleNum="dsDataType" spellChecking="false"/>
+      <itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+      <itemData name="Operator" defStyleNum="dsOperator"/>
+      <itemData name="Heading" defStyleNum="dsDataType" bold="1"/>
+      <itemData name="Code" defStyleNum="dsVerbatimString" spellChecking="false"/>
+      <itemData name="Tag" defStyleNum="dsAttribute"/>
+      <itemData name="Link" defStyleNum="dsOthers" underline="1" spellChecking="false"/>
+      <itemData name="Task" defStyleNum="dsWarning"/>
+      <itemData name="Done" defStyleNum="dsString"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <folding indentationsensitive="0"/>
+    <comments>
+      <comment name="singleLine" start=";;" position="afterwhitespace"/>
+    </comments>
+  </general>
+</language>

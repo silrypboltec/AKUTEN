@@ -8,6 +8,12 @@ pkgs:
 let
   inherit (pkgs) lib;
 
+  # Only the command, so that it can be built before everything else in this project
+  akuten = pkgs.runCommandCC "akuten-reader" { } ''
+    mkdir -p $out/bin
+    $CC -std=c11 -O2 -o $out/bin/akuten ${../src}/*.c -lm
+  '';
+
   # The folder of the file, with nothing but its .AKUTEN files, for include
   folder = file:
     let dir = builtins.dirOf file; in
@@ -20,12 +26,13 @@ let
   # A generated file is alone in the store
   name = file: if folder file == builtins.storeDir then baseNameOf "${file}" else baseNameOf file;
 
-  read = { file, schema ? null }:
+  # env: variables for conditions, as $USER and so on are not those of the user during a build
+  read = { file, schema ? null, env ? { } }:
     let
       # From inside of the folder, as builtins.fromJSON refuses text with store paths
-      json = pkgs.runCommand "akuten.json" { } ''
+      json = pkgs.runCommand "akuten.json" { inherit env; } ''
         cd ${folder file}
-        ${pkgs.python3}/bin/python3 ${../akuten.py} --json ${
+        ${akuten}/bin/akuten --json ${
           lib.optionalString (schema != null) "--schema ${lib.escapeShellArg "${folder schema}/${name schema}"}"
         } -- ${lib.escapeShellArg (name file)} > $out
       '';
@@ -51,9 +58,14 @@ let
       phase = name: function:
         if lib.elem function.language [ "sh" "bash" ] then function.body
         else throw "${toString file}: ${name} is written in ${function.language}, but phases have to be sh or bash";
+      # !:{ meta = and !:=meta.description= are the same
+      inMaps = lib.concatMapAttrs (map: lib.mapAttrs' (key: lib.nameValuePair "${map}.${key}")) data.maps;
+      give = name: value:
+        if !lib.isList value then convert name value
+        else if lib.elem name dependencies then map (find "pkgs" pkgs) value
+        else value;
       attrs = lib.foldl' lib.recursiveUpdate { } (
-        lib.mapAttrsToList (name: value: nest name (convert name value)) data.vars
-        ++ lib.mapAttrsToList (name: list: nest name (if lib.elem name dependencies then map (find "pkgs" pkgs) list else list)) data.lists
+        lib.mapAttrsToList (name: value: nest name (give name value)) (data.vars // data.lists // inMaps)
         ++ lib.mapAttrsToList (name: function: nest name (phase name function)) data.functions
       );
       # src.url, src.hash and so on are the arguments of a fetcher

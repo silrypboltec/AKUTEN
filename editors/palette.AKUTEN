@@ -1,0 +1,35 @@
+;; AKUTEN 2
+# The colors of Akuma
+All themes in this folder use these colors, and `make check` compares them.
+
+!:{ color =
+  background -> #1d1723
+  surface    -> #2b2233
+  border     -> #4a3a5c
+  text       -> #e8dff0
+  muted      -> #a294b5
+  crimson    -> #d6284b
+  red        -> #ff5c7a
+  orange     -> #ffa066
+  yellow     -> #f2c572
+  green      -> #9fd89a
+  cyan       -> #7fd6d0
+  blue       -> #8fb4ff
+  violet     -> #c9a0ff
+}:!
+
+## What they are for
+!:{ syntax =
+  marks      -> !:$color.red$:!
+  names      -> !:$color.blue$:!
+  values     -> !:$color.green$:!
+  references -> !:$color.cyan$:!
+  kinds      -> !:$color.violet$:!
+  functions  -> !:$color.yellow$:!
+  operators  -> !:$color.orange$:!
+  comments   -> !:$color.muted$:!
+  headings   -> !:$color.violet$:!
+  code       -> !:$color.muted$:!
+  tags       -> !:$color.orange$:!
+  links      -> !:$color.cyan$:!
+}:!

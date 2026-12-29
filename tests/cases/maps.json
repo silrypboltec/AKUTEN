@@ -1,0 +1,129 @@
+{
+  "options": {
+    "bar.height": 28
+  },
+  "vars": {
+    "accent": "#89b4fa",
+    "a": "#000000, #89b4fa"
+  },
+  "lists": {},
+  "maps": {
+    "theme": {
+      "accent": "#89b4fa",
+      "deep.x": "1",
+      "yes": "1",
+      "bg": "#000000",
+      "new": "added",
+      "fonts": [
+        "Mono",
+        "#89b4fa"
+      ]
+    },
+    "empty": {},
+    "bad": {
+      "c": "1"
+    }
+  },
+  "functions": {},
+  "blocks": {
+    "k": {
+      "kind": "keys",
+      "file": "maps.AKUTEN",
+      "line": 24,
+      "entries": [
+        {
+          "line": 26,
+          "key": "accent",
+          "value": "#89b4fa"
+        },
+        {
+          "line": 26,
+          "key": "deep.x",
+          "value": "1"
+        },
+        {
+          "line": 26,
+          "key": "yes",
+          "value": "1"
+        },
+        {
+          "line": 26,
+          "key": "bg",
+          "value": "#000000"
+        },
+        {
+          "line": 26,
+          "key": "new",
+          "value": "added"
+        },
+        {
+          "line": 26,
+          "key": "fonts",
+          "value": "Mono, #89b4fa"
+        },
+        {
+          "line": 29,
+          "key": "only",
+          "value": "accent"
+        },
+        {
+          "line": 29,
+          "key": "only",
+          "value": "deep.x"
+        },
+        {
+          "line": 29,
+          "key": "only",
+          "value": "yes"
+        },
+        {
+          "line": 29,
+          "key": "only",
+          "value": "bg"
+        },
+        {
+          "line": 29,
+          "key": "only",
+          "value": "new"
+        },
+        {
+          "line": 29,
+          "key": "only",
+          "value": "fonts"
+        }
+      ]
+    }
+  },
+  "errors": [
+    {
+      "file": "maps.AKUTEN",
+      "line": 33,
+      "message": "expected key -> value, not \"no arrow\""
+    },
+    {
+      "file": "maps.AKUTEN",
+      "line": 34,
+      "message": "the key \"a b\" may only have letters, digits, _ and ."
+    },
+    {
+      "file": "maps.AKUTEN",
+      "line": 37,
+      "message": "expected !:{ name ="
+    },
+    {
+      "file": "maps.AKUTEN",
+      "line": 18,
+      "message": "unknown option bar.hight"
+    },
+    {
+      "file": "maps.AKUTEN",
+      "line": 23,
+      "message": "theme is a map, its values are called theme.KEY"
+    },
+    {
+      "file": "maps.AKUTEN",
+      "line": 40,
+      "message": "unknown option not.mine.x"
+    }
+  ]
+}

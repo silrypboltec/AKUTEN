@@ -1,0 +1,56 @@
+!:=x=5=:!
+!:=y=$x.0=:!
+!:=off=no=:!
+!:=empty==:!
+!:? $x == 5 && $x == $y && "$x" != "05x" && 1.0 == 1
+  !:=a=1=:!
+?:!
+!:? $empty || $off || 0 || false
+  !:=b=wrong=:!
+|:? !$off && !($x < 3 || $x > 7) && $x <= 5 && $x >= 5
+  !:=b=second=:!
+|:? 1
+  !:=b=third=:!
+|:?
+  !:=b=wrong=:!
+?:!
+!:? "a \"b\" ) &&" == "a \"b\" ) &&"
+  !:? !:=x=:! == 4
+    !:=c=wrong=:!
+  |:?
+    !:=c=inner=:!
+    !:< code:python
+?:!
+    >:!
+  ?:!
+?:!
+!:? $AKUTEN_IS_NOT_DEFINED == "" && $later == ""
+  !:=d=not defined up to here=:!
+?:!
+!:=later=1=:!
+!:? $empty != "" && $empty < 5
+|:? $x == text
+|:? $x < text
+  !:=e=wrong=:!
+|:?
+  !:=e=wrong=:!
+?:!
+!:? $x = 5
+  !:=e=wrong=:!
+?:!
+!:? ($x == 5
+  !:=e=wrong=:!
+?:!
+!:? !:=nobody=:!
+  !:=e=wrong=:!
+?:!
+!:?
+  !:=e=wrong=:!
+?:!
+!:? 1
+|:?
+|:? 1
+?:!
+```
+!:? 0
+```

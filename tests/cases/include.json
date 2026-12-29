@@ -8,6 +8,7 @@
     "use": "from inner"
   },
   "lists": {},
+  "maps": {},
   "functions": {},
   "blocks": {},
   "errors": []

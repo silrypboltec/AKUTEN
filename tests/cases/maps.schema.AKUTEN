@@ -1,0 +1,7 @@
+!:< o:options
+  bar.height -> integer, default=1
+  bar.edge   -> text
+>:!
+!:< k:kinds
+  keys -> entries
+>:!

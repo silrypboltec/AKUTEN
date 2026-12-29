@@ -1,0 +1,73 @@
+{
+  "options": {},
+  "vars": {
+    "browser": "firefox",
+    "color_bg": "#000, \"dark\" (or so)",
+    "quad": "a ba ba ba b",
+    "p": "first and other firefoxfirefox, `!:> pick(x) <:!`"
+  },
+  "lists": {},
+  "maps": {},
+  "functions": {},
+  "blocks": {
+    "k": {
+      "kind": "keys",
+      "file": "calls.AKUTEN",
+      "line": 26,
+      "entries": [
+        {
+          "line": 27,
+          "key": "workspace 2",
+          "value": "exec firefox"
+        },
+        {
+          "line": 28,
+          "key": "Super + a",
+          "value": "xx"
+        }
+      ]
+    }
+  },
+  "errors": [
+    {
+      "file": "calls.AKUTEN",
+      "line": 1,
+      "message": "no function is called early up to here"
+    },
+    {
+      "file": "calls.AKUTEN",
+      "line": 25,
+      "message": "in scheme: functions and maps cannot be defined inside of a block"
+    },
+    {
+      "file": "calls.AKUTEN",
+      "line": 29,
+      "message": "launch needs 2 values, not 1"
+    },
+    {
+      "file": "calls.AKUTEN",
+      "line": 34,
+      "message": "in endless: too much is nested here, or a function calls itself without an end"
+    },
+    {
+      "file": "calls.AKUTEN",
+      "line": 35,
+      "message": "a value is missing in the call of launch"
+    },
+    {
+      "file": "calls.AKUTEN",
+      "line": 36,
+      "message": "no function is called nobody up to here"
+    },
+    {
+      "file": "calls.AKUTEN",
+      "line": 37,
+      "message": "\"a b\" cannot be the name of a parameter"
+    },
+    {
+      "file": "calls.AKUTEN",
+      "line": 43,
+      "message": "both gives 2 lines, so its call has to be a line of its own"
+    }
+  ]
+}

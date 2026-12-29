@@ -1,0 +1,39 @@
+!:=one=first=:!
+!:.list=one, 2, $later.:!
+!:=text=x, y=:!
+!:@ item in list
+!:=v_!:$item$:!=<!:$item$:!>=:!
+@:!
+!:=v_=a name that is not finished=:!
+!:< all:keys
+  ;; a comment
+  !:@ item in list
+    a !:$item$:! -> `!:$item$:!` $item
+
+    !:@ item in text
+      !:? $item != "x"
+        b !:$item$:! -> !:=one=:!
+      ?:!
+    @:!
+  @:!
+>:!
+!:@ n in text
+!:< fn_!:$n$:!:sh
+  echo !:$n$:! !:$one$:! $n
+>:!
+@:!
+!:@ a, b in list
+  !:=wrong=1=:!
+@:!
+!:@ a in nobody
+  !:=wrong=1=:!
+@:!
+!:@ a of list
+@:!
+@:!
+!:=after=1=:!
+!:@ a in list
+  !:=wrong=1=:!
+  !:? 1
+@:!
+!:=wrong=2=:!

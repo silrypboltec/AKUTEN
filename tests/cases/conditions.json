@@ -1,0 +1,55 @@
+{
+  "options": {},
+  "vars": {
+    "x": "5",
+    "y": "5.0",
+    "off": "no",
+    "empty": "",
+    "a": "1",
+    "b": "second",
+    "c": "inner",
+    "d": "not defined up to here",
+    "later": "1"
+  },
+  "lists": {},
+  "maps": {},
+  "functions": {
+    "code": {
+      "language": "python",
+      "body": "?:!\n"
+    }
+  },
+  "blocks": {},
+  "errors": [
+    {
+      "file": "conditions.AKUTEN",
+      "line": 33,
+      "message": "< needs numbers, not \"5\" and \"text\""
+    },
+    {
+      "file": "conditions.AKUTEN",
+      "line": 38,
+      "message": "expected && or || in the condition at = 5"
+    },
+    {
+      "file": "conditions.AKUTEN",
+      "line": 41,
+      "message": "expected a closing ) in the condition"
+    },
+    {
+      "file": "conditions.AKUTEN",
+      "line": 44,
+      "message": "nothing is called nobody"
+    },
+    {
+      "file": "conditions.AKUTEN",
+      "line": 47,
+      "message": "expected a value in the condition"
+    },
+    {
+      "file": "conditions.AKUTEN",
+      "line": 52,
+      "message": "nothing can follow a |:? without a condition"
+    }
+  ]
+}
