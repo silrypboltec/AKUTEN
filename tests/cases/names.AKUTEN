@@ -1,0 +1,22 @@
+;; AKUTEN 2
+!:=with-hyphen=1=:! !:=with=2=:!
+!:=strict=!:$with-hyphen$:!=:!
+!:=stops=$with-hyphen ${with}-x=:!
+!:.a-list=with-hyphen, x-y.:!
+!:{ a-map =
+  border-width -> 3
+}:!
+!:=from-map=!:$a-map.border-width$:!=:!
+!:( say-it(word)
+  !:=said-!:$word$:!=yes=:!
+):!
+!:> say-it(so) <:!
+!:@ item in a-list
+  !:=item-!:$item$:!=$item=:!
+@:!
+!:< a-function:sh
+  echo "$with"
+>:!
+!:=-no=1=:!
+!:( bad(a-b)
+):!

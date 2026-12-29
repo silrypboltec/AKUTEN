@@ -24,7 +24,7 @@
   </styles>
 
   <definitions>
-    <define-regex id="n">[A-Za-z_][A-Za-z0-9_.]*</define-regex>
+    <define-regex id="n">[A-Za-z_][A-Za-z0-9_.-]*</define-regex>
 
     <context id="comment" style-ref="comment"><match>^\s*;;.*$</match></context>
     <context id="fence" style-ref="code"><start>^```.*$</start><end>^```.*$</end></context>

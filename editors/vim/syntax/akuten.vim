@@ -21,11 +21,11 @@ syntax region akutenFence start=/^```/ end=/^```/ keepend
 
 " Values
 syntax match akutenReference /\$\%({\w\+}\|\w\+\)/ contained
-syntax match akutenStrict /!:=\h[[:alnum:]_.]*=:!/
-syntax match akutenStrict /!:\$\h[[:alnum:]_.]*\$:!/
-syntax region akutenVariable matchgroup=akutenMark start=/!:=\ze\h[[:alnum:]_.]*=\%(:!\)\@!/ end=/=:!/ oneline keepend contains=akutenName
-syntax region akutenList matchgroup=akutenMark start=/!:\.\ze\h[[:alnum:]_.]*=/ end=/\.:!/ oneline keepend contains=akutenName
-syntax match akutenName /\%(!:[=.]\)\@3<=\h[[:alnum:]_.]*/ contained nextgroup=akutenEquals
+syntax match akutenStrict /!:=\h[[:alnum:]_.-]*=:!/
+syntax match akutenStrict /!:\$\h[[:alnum:]_.-]*\$:!/
+syntax region akutenVariable matchgroup=akutenMark start=/!:=\ze\h[[:alnum:]_.-]*=\%(:!\)\@!/ end=/=:!/ oneline keepend contains=akutenName
+syntax region akutenList matchgroup=akutenMark start=/!:\.\ze\h[[:alnum:]_.-]*=/ end=/\.:!/ oneline keepend contains=akutenName
+syntax match akutenName /\%(!:[=.]\)\@3<=\h[[:alnum:]_.-]*/ contained nextgroup=akutenEquals
 syntax match akutenEquals /=/ contained nextgroup=akutenValue
 syntax match akutenValue /.\+/ contained contains=akutenReference,akutenStrict,akutenCall
 syntax region akutenString start=/"/ skip=/\\./ end=/"/ oneline contained contains=akutenReference,akutenStrict
@@ -35,13 +35,13 @@ syntax match akutenSource /\S.*$/ contained
 
 " Statements
 syntax region akutenCall matchgroup=akutenMark start=/!:>/ end=/<:!/ oneline contains=akutenFunction,akutenString,akutenReference,akutenStrict
-syntax match akutenFunction /\h[[:alnum:]_.]*\ze\s*(/ contained
+syntax match akutenFunction /\h[[:alnum:]_.-]*\ze\s*(/ contained
 syntax match akutenStatement /^\s*!:?.*$/ contains=akutenMark,akutenString,akutenReference,akutenStrict,akutenOperator
 syntax match akutenStatement /^\s*|:?.*$/ contains=akutenMark,akutenString,akutenReference,akutenStrict,akutenOperator
 syntax match akutenStatement /^\s*!:@.*$/ contains=akutenMark,akutenIn,akutenLocal
 syntax match akutenStatement /^\s*!:(.*$/ contains=akutenMark,akutenFunction,akutenLocal
 syntax match akutenStatement /^\s*!:{.*$/ contains=akutenMark,akutenLocal
-syntax match akutenLocal /\<\h[[:alnum:]_.]*\>\ze\s*\%([,)=]\|in\>\|$\)/ contained
+syntax match akutenLocal /\<\h[[:alnum:]_.-]*\>\ze\s*\%([,)=]\|in\>\|$\)/ contained
 syntax match akutenMark /[!|]:?\|!:[@({<]\|^\s*[>?@)}]:!\s*$/ contained
 syntax match akutenEnd /^\s*[?@)}]:!\s*$/
 syntax match akutenArrow /->/ contained
@@ -49,11 +49,11 @@ syntax match akutenEntry /^\s\+.\{-1,}\s->\s.*$/ contains=akutenArrow,akutenRefe
 
 " Blocks
 syntax match akutenHeader /^\s*!:<.*$/ contained contains=akutenMark,akutenKind,akutenBlockName
-syntax match akutenBlockName /\%(!:<\s*\)\@<=\h[[:alnum:]_.]*/ contained
+syntax match akutenBlockName /\%(!:<\s*\)\@<=\h[[:alnum:]_.-]*/ contained
 syntax match akutenKind /:\zs[[:alnum:]_+.-]\+\ze\s*$/ contained
 syntax region akutenBlock matchgroup=NONE start=/^\ze\s*!:</ matchgroup=akutenMark end=/^\s*>:!\s*$/ keepend contains=akutenHeader,akutenComment,akutenEntry,akutenStatement,akutenEnd,akutenCall,akutenReference,akutenStrict
-syntax region akutenBlock matchgroup=NONE start=/^\ze\s*!:<\s*\h[[:alnum:]_.]*:\%(sh\|bash\)\s*$/ matchgroup=akutenMark end=/^\s*>:!\s*$/ keepend contains=akutenHeader,@akutenShell
-syntax region akutenBlock matchgroup=NONE start=/^\ze\s*!:<\s*\h[[:alnum:]_.]*:\%(python\|py\)\s*$/ matchgroup=akutenMark end=/^\s*>:!\s*$/ keepend contains=akutenHeader,@akutenPython
+syntax region akutenBlock matchgroup=NONE start=/^\ze\s*!:<\s*\h[[:alnum:]_.-]*:\%(sh\|bash\)\s*$/ matchgroup=akutenMark end=/^\s*>:!\s*$/ keepend contains=akutenHeader,@akutenShell
+syntax region akutenBlock matchgroup=NONE start=/^\ze\s*!:<\s*\h[[:alnum:]_.-]*:\%(python\|py\)\s*$/ matchgroup=akutenMark end=/^\s*>:!\s*$/ keepend contains=akutenHeader,@akutenPython
 
 syntax match akutenComment /^\s*;;.*$/
 syntax cluster akutenInline contains=akutenVariable,akutenList,akutenStrict,akutenCall,akutenTag,akutenLink,akutenCode

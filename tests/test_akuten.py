@@ -8,6 +8,7 @@ With --update they are written anew. Check the difference then.
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -119,6 +120,36 @@ class Render(unittest.TestCase):
         for span in reversed(spans):
             text = text[: span["start"]] + span["text"] + text[span["end"] :]
         self.assertEqual(text, akuten.render(self.TEXT))
+
+
+@unittest.skipUnless(shutil.which("fish") and shutil.which("jq"), "needs fish and jq")
+class Fish(unittest.TestCase):
+    TEXT = (
+        "!:=env.A=$HOME \"q\" \\ it's=:!\n!:.global.b=one, two words.:!\n!:.universal.c=.:!\n!:.shell.unset=GONE.:!\n"
+        "!:.shell.path=$HOME/bin.:!\n!:< hi-there:fish\n    echo hi $argv\n>:!\n!:=describe.hi-there=It's me=:!\n"
+        "!:< no:sh\n>:!\n!:< a:aliases\n  say -> echo 'a\\b'\n>:!\n!:< k:keys.insert\n  ctrl-w -> -m default repaint\n>:!\n"
+        "!:? $interactive\n!:=global.d=1=:!\n?:!\n!:< s:startup\nhi-there $b[2]\n>:!\n"
+    )
+
+    def test_config(self):
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder)
+            (home / "bin").mkdir()
+            (home / "akuten").symlink_to(PROGRAM)
+            (home / "c.AKUTEN").write_text(self.TEXT)
+            code = (
+                f"source {ROOT}/fish/akuten.fish {home}/c.AKUTEN; echo $A; count $b; set -q c; and count $c; set -q GONE; or echo gone;"
+                "set -q d; or echo script; contains ~/bin $fish_user_paths; and echo path; say; functions -Dv hi-there | tail -n 1;"
+                "fish_user_key_bindings; bind -M insert ctrl-w"
+            )
+            env = {"PATH": f"{home}:{os.environ['PATH']}", "HOME": folder, "GONE": "1"}
+            done = subprocess.run(["fish", "--no-config", "-c", code], env=env, capture_output=True, text=True)
+            self.assertEqual(
+                done.stdout.splitlines(),
+                ["hi two words", f"{folder} \"q\" \\ it's", "2", "0", "gone", "script", "path", "a\\b", "It's me",
+                 "bind -M insert -m default ctrl-w repaint"],
+            )
+            self.assertIn("no is written in sh", done.stderr)
 
 
 class SchemaMistakes(unittest.TestCase):

@@ -11,6 +11,7 @@ An AKUTEN file is a document that people read, with definitions in it that progr
 - [Schemas](#schemas): what a program accepts
 - [JSON](#json): how other languages read AKUTEN
 - [Nix packages](#nix-packages)
+- [Fish](#fish)
 - [Writing another reader](#writing-another-reader)
 
 ## Documents
@@ -43,7 +44,7 @@ These are for people and editors. They have no meaning for programs, except that
 | `!:{ name =` … `}:!`    | a [map](#maps)                                   |
 | `!:$name$:!`            | a reference as well, also inside of `!:=…=:!`    |
 
-**Names** consist of letters, digits, `_` and `.`, and start with a letter or `_`. By convention, a name with a dot belongs to the program (`border.width`), and one without a dot is a variable that the author made up.
+**Names** consist of letters, digits, `_`, `-` and `.`, and start with a letter or `_`. By convention, a name with a dot belongs to the program (`border.width`), and one without a dot is a variable that the author made up.
 
 **Variables and lists** stand anywhere in a line, also several of them, and end on that line. Spaces around the value do not count. The value ends at the first `=:!` or `.:!`.
 
@@ -75,12 +76,12 @@ The program knows some kinds of blocks and decides what their lines mean. `keys`
 - **References** are replaced in variables, lists, `entries` and `lines`. In prose, only `!:=name=:!` and `!:$name$:!` are references.
 - A **`$name` that is not defined** stays as it is, so `$HOME` still reaches a shell. The same goes for a name inside of its own value: `!:=PATH=$PATH:/bin=:!`.
 - A **`!:=name=:!` or `!:$name$:!` that is not defined** is a mistake. Inside of a variable, use `!:$name$:!`, since the value would end at the `=:!` of the other.
-- `$name` stops at a dot. Names with dots need `!:$theme.bg$:!` or `!:=theme.bg=:!`.
+- `$name` stops at a dot or hyphen. Names with these need `!:$theme.bg$:!` or `!:=theme.bg=:!`.
 - A **list item** is the name of a variable, or else text. An item with a comma in it needs a variable.
 - A **list used as text** is joined with `, `.
 - References can be 8 levels deep.
 
-**A function used as a value** becomes what it prints, without spaces at the end. It is a mistake if it does not exit with 0, prints more than 1 MiB, or takes longer than the limit of the reader (10 seconds in `akuten`). It runs once at most. Variables and lists are in its environment under their names, with the items of lists on separate lines. In bash, lists without a dot in their name are arrays, and maps are associative arrays: `${theme[bg]}`. In other languages, a map is one variable with lines of `key=value`. References to functions are not replaced in there.
+**A function used as a value** becomes what it prints, without spaces at the end. It is a mistake if it does not exit with 0, prints more than 1 MiB, or takes longer than the limit of the reader (10 seconds in `akuten`). It runs once at most. Variables and lists are in its environment under their names, with the items of lists on separate lines. In bash, lists without a dot or hyphen in their name are arrays, and maps are associative arrays: `${theme[bg]}`. In other languages, a map is one variable with lines of `key=value`. References to functions are not replaced in there.
 
 **Functions can run any command.** A reader must not run them unless its user asked for it, and never because a file was opened. Without that, a value that needs a function is a mistake. In `entries` and `lines` the reference stays as `!:=name=:!`, so that a program can run the function later, for example when a key is pressed.
 
@@ -146,7 +147,7 @@ The name only exists inside of the loop. `!:$ws$:!` is replaced everywhere in it
 !:=color.background=!:$theme.bg$:!=:!
 ```
 
-Every line is `key -> value`, and gives a variable `theme.bg`. Keys consist of letters, digits, `_` and `.`. The other way round, every variable or list called `theme.something` belongs to the map. A second map of the same name adds to the first.
+Every line is `key -> value`, and gives a variable `theme.bg`. Keys consist of letters, digits, `_`, `-` and `.`. The other way round, every variable or list called `theme.something` belongs to the map. A second map of the same name adds to the first.
 
 A map is also a short way to write options: with a program that knows `bar.height`, `!:{ bar =` with the line `height -> 28` sets it.
 
@@ -255,6 +256,23 @@ With a schema, these are mistakes: values of the wrong type, names with a dot th
 | `sh` function                                                                                                                  | a phase or hook, `installPhase`, `postInstall`                                                |
 
 `$version` in a value is replaced if the file defines `version`, and `$out` stays for the build. Code of functions stays as it is, and sees the variables as usual in a build. Functions cannot be used as values, as nothing runs during evaluation. Conditions see the environment of a Nix build, where `$USER` is not you. For configs, pass what they need: `read { file = ./config.AKUTEN; env.USER = "puppy"; }`. Any mistake stops the build.
+
+## Fish
+
+`source akuten.fish FILE` makes an AKUTEN file the config of the fish shell. [fish/schema.AKUTEN](fish/schema.AKUTEN) is its schema:
+
+| In the file | In fish |
+|---|---|
+| `env.NAME` | `set -gx NAME value` |
+| `global.NAME`, `universal.NAME` | `set -g` and `set -U`, where every item of a list is a value of its own. An empty list sets the variable to nothing |
+| list `shell.unset` | `set -e` for each |
+| list `shell.path` | `fish_add_path -g` for each |
+| `fish` function | a function, with `describe.NAME` as its description. Other languages are a mistake |
+| `aliases` block, `ll -> eza -a` | `alias ll 'eza -a'` |
+| `keys` block, `ctrl-w -> backward-kill-word` | `bind`, with everything that can follow the key there. `keys.MODE` is for one mode |
+| `startup` block | code that runs at the end |
+
+This table is also the order in which it happens. `$HOME` and other variables of fish work in the values of the first four, but `~` does not. In conditions, `$interactive` is `yes` in a terminal and `no` in scripts.
 
 ## Writing another reader
 

@@ -1,0 +1,18 @@
+;; AKUTEN 2
+# What fish accepts
+SPEC.md, "Fish", describes the meaning. `akuten --check --schema schema.AKUTEN FILE` reports mistakes in a config.
+
+!:< shell:options
+  env.*       -> text
+  global.*    -> list
+  universal.* -> list
+  describe.*  -> text
+  shell.unset -> list
+  shell.path  -> list
+>:!
+
+!:< blocks:kinds
+  aliases -> entries
+  keys    -> entries
+  startup -> text
+>:!

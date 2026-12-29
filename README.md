@@ -39,6 +39,7 @@ An `.AKUTEN` file is a document with definitions in it. People read the text, pr
 | [src/](src) | the reader, in C without dependencies: a library and the `akuten` command |
 | [python/](python) | the same for Python |
 | [nix/lib.nix](nix/lib.nix) | packages and configs in Nix |
+| [fish/](fish) | configs of the fish shell |
 | [editors/](editors) | syntax highlighting for ten editors and tools, and the Akuma theme |
 | [examples/](examples) | [documents](examples/documents), a [config](examples/config/config.AKUTEN) with its [schema](examples/config/schema.AKUTEN), a [package](examples/package/package.AKUTEN) |
 | [tests/cases/](tests/cases) | inputs and results to test other readers |
@@ -68,6 +69,7 @@ inputs.akuma = {
     "/share/vscode"
     "/share/bat"
     "/share/kitty"
+    "/share/akuten"
   ];
 }
 ```
@@ -167,6 +169,26 @@ const config = JSON.parse(stdout);
 ```
 
 Both build a small derivation during evaluation (import from derivation). That works in your own flakes, but not in nixpkgs.
+
+## In fish
+
+```
+!:=env.EDITOR=nvim=:!
+!:< files:aliases
+  ll -> eza --icons -a
+>:!
+!:< mkcd:fish
+    mkdir -p $argv[1]; and cd $argv[1]
+>:!
+```
+
+This is all that `config.fish` needs. On NixOS, the folder is `/run/current-system/sw/share/akuten/fish`:
+
+```fish
+source /path/to/akuten/fish/akuten.fish ~/.config/fish/fish.AKUTEN
+```
+
+It needs `akuten` and `jq`. [SPEC.md](SPEC.md#fish) describes the options and blocks.
 
 ## In your editor
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE language [
-  <!ENTITY name "[A-Za-z_][A-Za-z0-9_.]*">
+  <!ENTITY name "[A-Za-z_][A-Za-z0-9_.-]*">
   <!ENTITY ref "!:=&name;=:!|!:\$&name;\$:!">
 ]>
 <!-- Kate, KWrite, KDevelop and everything else that uses KSyntaxHighlighting -->

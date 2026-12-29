@@ -56,7 +56,7 @@ for files you trust."
 (defconst akuten-link-regexp "\\[\\([^]\n]+\\)\\](\\([^)\n]+\\))")
 (defconst akuten-url-regexp "https?://[^] \t\n<>()\"]+")
 
-(defconst akuten--name "[A-Za-z_][A-Za-z0-9_.]*")
+(defconst akuten--name "[A-Za-z_][A-Za-z0-9_.-]*")
 
 (defvar akuten-font-lock-keywords
   (let ((n akuten--name))

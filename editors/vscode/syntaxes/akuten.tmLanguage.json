@@ -45,7 +45,7 @@
     "block": {
       "patterns": [
         {
-          "begin": "^\\s*(!:<)\\s*([A-Za-z_][A-Za-z0-9_.]*)(:)(sh|bash)\\s*$",
+          "begin": "^\\s*(!:<)\\s*([A-Za-z_][A-Za-z0-9_.-]*)(:)(sh|bash)\\s*$",
           "end": "^\\s*(>:!)\\s*$",
           "beginCaptures": {
             "1": {
@@ -74,7 +74,7 @@
           ]
         },
         {
-          "begin": "^\\s*(!:<)\\s*([A-Za-z_][A-Za-z0-9_.]*)(:)(python|py)\\s*$",
+          "begin": "^\\s*(!:<)\\s*([A-Za-z_][A-Za-z0-9_.-]*)(:)(python|py)\\s*$",
           "end": "^\\s*(>:!)\\s*$",
           "beginCaptures": {
             "1": {
@@ -103,7 +103,7 @@
           ]
         },
         {
-          "begin": "^\\s*(!:<)\\s*([A-Za-z_][A-Za-z0-9_.]*)(:)([A-Za-z0-9_+.\\-]+)\\s*$",
+          "begin": "^\\s*(!:<)\\s*([A-Za-z_][A-Za-z0-9_.-]*)(:)([A-Za-z0-9_+.\\-]+)\\s*$",
           "end": "^\\s*(>:!)\\s*$",
           "beginCaptures": {
             "1": {
@@ -189,7 +189,7 @@
           }
         },
         {
-          "match": "^\\s*(!:\\()\\s*([A-Za-z_][A-Za-z0-9_.]*)\\s*(\\()(.*)(\\))\\s*$",
+          "match": "^\\s*(!:\\()\\s*([A-Za-z_][A-Za-z0-9_.-]*)\\s*(\\()(.*)(\\))\\s*$",
           "captures": {
             "1": {
               "name": "keyword.control.mark.akuten"
@@ -209,7 +209,7 @@
           }
         },
         {
-          "match": "^\\s*(!:\\{)\\s*([A-Za-z_][A-Za-z0-9_.]*)?\\s*(=)?\\s*$",
+          "match": "^\\s*(!:\\{)\\s*([A-Za-z_][A-Za-z0-9_.-]*)?\\s*(=)?\\s*$",
           "captures": {
             "1": {
               "name": "keyword.control.mark.akuten"
@@ -305,11 +305,11 @@
           "name": "markup.inline.raw.akuten"
         },
         {
-          "match": "!:=[A-Za-z_][A-Za-z0-9_.]*=:!|!:\\$[A-Za-z_][A-Za-z0-9_.]*\\$:!",
+          "match": "!:=[A-Za-z_][A-Za-z0-9_.-]*=:!|!:\\$[A-Za-z_][A-Za-z0-9_.-]*\\$:!",
           "name": "constant.other.reference.akuten"
         },
         {
-          "match": "(!:=)([A-Za-z_][A-Za-z0-9_.]*)(=)(.*?)(=:!)",
+          "match": "(!:=)([A-Za-z_][A-Za-z0-9_.-]*)(=)(.*?)(=:!)",
           "captures": {
             "1": {
               "name": "keyword.control.mark.akuten"
@@ -337,7 +337,7 @@
           }
         },
         {
-          "match": "(!:\\.)([A-Za-z_][A-Za-z0-9_.]*)(=)(.*?)(\\.:!)",
+          "match": "(!:\\.)([A-Za-z_][A-Za-z0-9_.-]*)(=)(.*?)(\\.:!)",
           "captures": {
             "1": {
               "name": "keyword.control.mark.akuten"
@@ -389,7 +389,7 @@
       ]
     },
     "call": {
-      "begin": "(!:>)\\s*([A-Za-z_][A-Za-z0-9_.]*)?",
+      "begin": "(!:>)\\s*([A-Za-z_][A-Za-z0-9_.-]*)?",
       "end": "(<:!)|$",
       "beginCaptures": {
         "1": {
@@ -428,7 +428,7 @@
       ]
     },
     "reference": {
-      "match": "!:=[A-Za-z_][A-Za-z0-9_.]*=:!|!:\\$[A-Za-z_][A-Za-z0-9_.]*\\$:!|\\$\\{\\w+\\}|\\$\\w+",
+      "match": "!:=[A-Za-z_][A-Za-z0-9_.-]*=:!|!:\\$[A-Za-z_][A-Za-z0-9_.-]*\\$:!|\\$\\{\\w+\\}|\\$\\w+",
       "name": "constant.other.reference.akuten"
     }
   }

@@ -1,0 +1,43 @@
+{
+  "options": {},
+  "vars": {
+    "with-hyphen": "1",
+    "with": "2",
+    "strict": "1",
+    "stops": "2-hyphen 2-x",
+    "from-map": "3",
+    "said-so": "yes",
+    "item-1": "1",
+    "item-x-y": "x-y"
+  },
+  "lists": {
+    "a-list": [
+      "1",
+      "x-y"
+    ]
+  },
+  "maps": {
+    "a-map": {
+      "border-width": "3"
+    }
+  },
+  "functions": {
+    "a-function": {
+      "language": "sh",
+      "body": "  echo \"$with\"\n"
+    }
+  },
+  "blocks": {},
+  "errors": [
+    {
+      "file": "names.AKUTEN",
+      "line": 20,
+      "message": "expected !:=name=value=:! or !:.name=item, item.:!: !:=-no=1=:!"
+    },
+    {
+      "file": "names.AKUTEN",
+      "line": 21,
+      "message": "\"a-b\" cannot be the name of a parameter"
+    }
+  ]
+}

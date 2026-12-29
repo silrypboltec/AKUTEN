@@ -327,12 +327,12 @@ static size_t name_length(const char *s) {
 	size_t n = 0;
 	if (!is_word(*s) || is_digit(*s))
 		return 0;
-	while (is_word(s[n]) || s[n] == '.')
+	while (is_word(s[n]) || s[n] == '.' || s[n] == '-')
 		n++;
 	return n;
 }
 
-/* The names of loops and parameters have no dots */
+/* The names of loops and parameters have no dots and hyphens */
 static size_t local_length(const char *s) {
 	size_t n = 0;
 	if (!is_word(*s) || is_digit(*s))
@@ -724,7 +724,7 @@ static const char *call_function(Akuten *d, const Item *function) {
 
 	for (size_t i = 0; i < d->items.count; i++) {
 		const Item *it = d->items.at[i];
-		bool plain = !strchr(it->name, '.');
+		bool plain = !strpbrk(it->name, ".-"); /* bash can have a variable of this name */
 		if (it->replaced || it->type > MAP || it->type == FUNCTION)
 			continue;
 		if (it->type == VAR) {
@@ -1400,7 +1400,7 @@ static void read_map(const Context *c, const Line *l, const Line *lines, size_t 
 		}
 		const char *whole = format(d, "%s.%s", name, key);
 		if (whole[name_length(whole)])
-			report(d, c->file, at->line, format(d, "the key \"%s\" may only have letters, digits, _ and .", key));
+			report(d, c->file, at->line, format(d, "the key \"%s\" may only have letters, digits, _, - and .", key));
 		else
 			define(d, (Item){.type = VAR, .name = whole, .value = value, .file = c->file, .line = at->line});
 	}
