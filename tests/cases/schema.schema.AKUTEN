@@ -1,0 +1,18 @@
+!:< all:options
+  on            -> switch
+  size          -> integer, min=1, max=10, default=5
+  ratio.a       -> number, default=0.5
+  color.a       -> color, default=#ff2a54cc
+  edge.a        -> left | Right
+  names.a       -> list, default=x, y
+  edges.a       -> list of left|right
+  must.a        -> text, required
+  there.a       -> text, required
+  env.*         -> text
+  env.NUMBER    -> integer
+>:!
+!:< blocks:kinds
+  keys -> entries
+  run  -> lines
+  raw  -> text
+>:!

@@ -1,0 +1,5 @@
+!:=folder=parts=:!
+!:=order=before=:!
+!:.include=$folder/inner.AKUTEN.:!
+!:=order=$order after=:!
+!:=use=$inner=:!

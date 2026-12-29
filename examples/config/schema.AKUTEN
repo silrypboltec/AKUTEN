@@ -1,0 +1,25 @@
+;; AKUTEN 1
+# Schema of Lantern
+Lantern is a made-up status bar. This file says what its config.AKUTEN may contain.
+Try it: `akuten --json --schema schema.AKUTEN config.AKUTEN`
+
+## Options
+!:< bar:options
+  bar.edge         -> top|bottom, default=top
+  bar.height       -> integer, min=16, max=200, default=32
+  bar.opacity      -> number, min=0, max=1, default=0.9
+  bar.modules      -> list, default=workspaces, title, clock
+  bar.autohide     -> switch, default=off
+  font.family      -> text, default=JetBrains Mono, monospace
+  color.accent     -> color, default=#ff2a54
+  clock.format     -> text, required
+  graph.points     -> list of number
+  env.*            -> text
+>:!
+
+## Blocks
+!:< blocks:kinds
+  keys    -> entries
+  startup -> lines
+  style   -> text
+>:!

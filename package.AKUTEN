@@ -1,0 +1,34 @@
+;; AKUTEN 1
+# Akuma Tenshi
+The package of this project, written in its own language. default.nix builds it.
+
+!:=pname=Akuma=:!
+!:=version=0.6.0=:!
+!:=src=./.=:!
+!:=meta.description=悪魔: File Archetype for Tenshi=:!
+!:=meta.mainProgram=akuten=:!
+!:.buildInputs=python3.:!
+
+!:=dontBuild=true=:!
+!:=doCheck=true=:!
+!:.nativeCheckInputs=python3.:!
+
+!:< checkPhase:sh
+  runHook preCheck
+  python3 tests/test_akuten.py
+  runHook postCheck
+>:!
+
+!:< installPhase:sh
+  runHook preInstall
+  install -Dm755 akuten.py $out/bin/akuten
+  install -Dm644 share/akuten.xml $out/share/mime/packages/akuten.xml
+  install -Dm644 share/akuma.svg $out/share/icons/hicolor/scalable/mimetypes/text-x-akuten.svg
+  install -Dm644 share/template.AKUTEN $out/share/templates/.source/Untitled.AKUTEN
+  install -Dm644 share/akuma-tenshi.desktop $out/share/templates/akuma-tenshi.desktop
+  install -Dm644 share/eza-theme.yml $out/share/eza/theme.yml
+  install -Dm644 -t $out/share/emacs/site-lisp emacs/*.el
+  install -Dm644 -t $out/share/doc/akuma README.md SPEC.md
+  cp -r examples $out/share/doc/akuma/examples
+  runHook postInstall
+>:!

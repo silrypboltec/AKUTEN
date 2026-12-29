@@ -1,0 +1,23 @@
+;; AKUTEN 1
+# Prose, `!:=span=1=:!` !:=a=1=:! and !:=b= two words =:! in one line
+;; !:=comment=1=:!
+  ;; !:=comment=2=:!
+```
+!:=fence=1=:!
+!:< fence:sh
+>:!
+```
+!:=a=later=:!
+!:=empty==:!
+!:=equals=x=y==:!
+!:=dotted.name_1=ok=:!
+!:.list=a, text, , `b`, 0.5.:!
+!:.none=.:!
+!:< code:python
+print("$a")  ;; kept
+
+!:=code=1=:!
+  >:!
+!:< code:sh
+  echo last
+>:!

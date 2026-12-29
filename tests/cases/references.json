@@ -1,0 +1,29 @@
+{
+  "options": {},
+  "vars": {
+    "early": "L/Lx",
+    "late": "L",
+    "shell": "$HOME ${nothing} $",
+    "deep": "L/Lx!",
+    "PATH": "$PATH:/bin",
+    "one": "$one",
+    "two": "$two",
+    "joined": "L, late text, L/Lx!, $one",
+    "pair": "a, b"
+  },
+  "lists": {
+    "items": [
+      "L",
+      "late text",
+      "L/Lx!",
+      "$one"
+    ],
+    "commas": [
+      "a, b",
+      "last"
+    ]
+  },
+  "functions": {},
+  "blocks": {},
+  "errors": []
+}

@@ -1,0 +1,27 @@
+;; AKUTEN 1
+# My Lantern
+Only the `!:` parts are settings. Everything else, like this text, is a note.
+
+!:=accent=#c8d184=:!
+!:=terminal=kitty=:!
+
+- The bar sits at the !:=bar.edge=bottom=:! and is !:=bar.height=28=:! pixels high.
+- Accent: !:=color.accent=$accent=:!
+- Clock: !:=clock.format=%H:%M=:!
+!:.bar.modules=workspaces, clock, tray.:!
+!:.graph.points=0.5, 0.8, 1.:!
+!:=env.LANTERN_DEBUG=1=:!
+
+!:< apps:keys
+  ;; Lantern decides what the two sides mean
+  Super + Return -> run $terminal
+  Super + b      -> toggle bar
+>:!
+
+!:< daemons:startup
+  nm-applet --indicator
+>:!
+
+!:< looks:style
+.clock { font-weight: bold; }
+>:!

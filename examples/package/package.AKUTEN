@@ -1,0 +1,18 @@
+;; AKUTEN 1
+# GNU Hello
+Build it: `nix-build examples/package`
+
+!:=pname=hello=:!
+!:=version=2.12.1=:!
+!:=src.url=mirror://gnu/hello/hello-$version.tar.gz=:!
+!:=src.hash=sha256-jZkUKv2SV28wsM18tCqNxoCZmLxdYH2Idh9RLibH2yA==:!
+!:=doCheck=true=:!
+
+!:=meta.description=A program that says hello=:!
+!:=meta.homepage=https://www.gnu.org/software/hello=:!
+!:=meta.license=gpl3Plus=:!
+!:=meta.mainProgram=hello=:!
+
+!:< postInstall:sh
+  echo "built from AKUTEN" > $out/share/origin
+>:!

@@ -1,0 +1,115 @@
+{
+  "options": {
+    "on": true,
+    "edge.a": "Right",
+    "names.a": [
+      "a",
+      "b",
+      "c"
+    ],
+    "there.a": "",
+    "env.X": "1",
+    "env.NUMBER": 7,
+    "size": 5,
+    "ratio.a": 0.5,
+    "color.a": "#ff2a54cc"
+  },
+  "vars": {
+    "mine": "2",
+    "pair": "a, b"
+  },
+  "lists": {},
+  "functions": {
+    "f": {
+      "language": "sh",
+      "body": ""
+    },
+    "g": {
+      "language": "no-such-program",
+      "body": ""
+    }
+  },
+  "blocks": {
+    "mine": {
+      "kind": "keys.resize",
+      "file": "schema.AKUTEN",
+      "line": 14,
+      "entries": [
+        {
+          "line": 17,
+          "key": "a 2",
+          "value": "do !:=f=:! -> b"
+        }
+      ]
+    },
+    "r": {
+      "kind": "run",
+      "file": "schema.AKUTEN",
+      "line": 22,
+      "lines": [
+        {
+          "line": 23,
+          "text": "one 2"
+        }
+      ]
+    },
+    "t": {
+      "kind": "raw",
+      "file": "schema.AKUTEN",
+      "line": 25,
+      "text": "  ;; $mine\n"
+    }
+  },
+  "errors": [
+    {
+      "file": "schema.AKUTEN",
+      "line": 3,
+      "message": "size needs a whole number from 1 up to 10, not \"11\""
+    },
+    {
+      "file": "schema.AKUTEN",
+      "line": 4,
+      "message": "ratio.a needs a number, not \"1e400\""
+    },
+    {
+      "file": "schema.AKUTEN",
+      "line": 5,
+      "message": "color.a needs a color such as #ff2a54, not \"red\""
+    },
+    {
+      "file": "schema.AKUTEN",
+      "line": 9,
+      "message": "edges.a needs left or right, not \"up\""
+    },
+    {
+      "file": "schema.AKUTEN",
+      "line": 13,
+      "message": "unknown option no.option"
+    },
+    {
+      "file": "schema.AKUTEN",
+      "line": 30,
+      "message": "unknown kind of block \"no-such-program\""
+    },
+    {
+      "file": "schema.AKUTEN",
+      "line": 1,
+      "message": "must.a is missing"
+    },
+    {
+      "file": "schema.AKUTEN",
+      "line": 18,
+      "message": "expected key -> value, not \"no arrow\""
+    },
+    {
+      "file": "schema.AKUTEN",
+      "line": 19,
+      "message": "expected key -> value, not \"a ->\""
+    },
+    {
+      "file": "schema.AKUTEN",
+      "line": 20,
+      "message": "nothing is called nobody"
+    }
+  ]
+}

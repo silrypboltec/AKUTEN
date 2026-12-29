@@ -1,0 +1,27 @@
+{
+  "options": {},
+  "vars": {
+    "b": "two words",
+    "a": "later",
+    "empty": "",
+    "equals": "x=y=",
+    "dotted.name_1": "ok"
+  },
+  "lists": {
+    "list": [
+      "later",
+      "text",
+      "`b`",
+      "0.5"
+    ],
+    "none": []
+  },
+  "functions": {
+    "code": {
+      "language": "sh",
+      "body": "  echo last\n"
+    }
+  },
+  "blocks": {},
+  "errors": []
+}

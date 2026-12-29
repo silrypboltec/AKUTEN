@@ -1,0 +1,14 @@
+{
+  "options": {},
+  "vars": {
+    "folder": "parts",
+    "inner": "from inner",
+    "more": "1",
+    "order": "$order after",
+    "use": "from inner"
+  },
+  "lists": {},
+  "functions": {},
+  "blocks": {},
+  "errors": []
+}

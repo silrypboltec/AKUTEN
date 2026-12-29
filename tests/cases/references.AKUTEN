@@ -1,0 +1,11 @@
+!:=early=$late/${late}x=:!
+!:=late=L=:!
+!:=shell=$HOME ${nothing} $=:!
+!:=deep=$early!=:!
+!:=PATH=$PATH:/bin=:!
+!:=one=$two=:!
+!:=two=$one=:!
+!:.items=late, late text, !:=deep=:!, one.:!
+!:=joined=$items=:!
+!:.commas=pair, last.:!
+!:=pair=a, b=:!

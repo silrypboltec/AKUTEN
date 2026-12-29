@@ -1,0 +1,31 @@
+!:=mine=2=:!
+!:=on=Yes=:!
+!:=size=11=:!
+!:=ratio.a=1e400=:!
+!:=color.a=red=:!
+!:=edge.a=RIGHT=:!
+!:=names.a=$pair, c=:!
+!:=pair=a, b=:!
+!:.edges.a=left, up.:!
+!:=there.a==:!
+!:=env.X=1=:!
+!:=env.NUMBER=7=:!
+!:=no.option=1=:!
+!:< mine:keys.resize
+  ;; note
+
+  a $mine -> do !:=f=:! -> b
+  no arrow
+  a ->
+  !:=nobody=:! -> x
+>:!
+!:< r:run
+  one $mine
+>:!
+!:< t:raw
+  ;; $mine
+>:!
+!:< f:sh
+>:!
+!:< g:no-such-program
+>:!

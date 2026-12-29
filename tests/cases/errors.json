@@ -1,0 +1,80 @@
+{
+  "options": {},
+  "vars": {
+    "good": "1",
+    "v1": "end",
+    "v2": "end",
+    "v3": "end",
+    "v4": "end",
+    "v5": "end",
+    "v6": "end",
+    "v7": "end",
+    "v8": "end",
+    "after": "1"
+  },
+  "lists": {},
+  "functions": {
+    "run": {
+      "language": "sh",
+      "body": "  echo 1\n"
+    }
+  },
+  "blocks": {},
+  "errors": [
+    {
+      "file": "errors.AKUTEN",
+      "line": 1,
+      "message": "expected !:=name=value=:! or !:.name=item, item.:!: !:=open=1"
+    },
+    {
+      "file": "errors.AKUTEN",
+      "line": 2,
+      "message": "expected !:=name=value=:! or !:.name=item, item.:!: !:.bad=x"
+    },
+    {
+      "file": "errors.AKUTEN",
+      "line": 6,
+      "message": "errors.AKUTEN includes itself"
+    },
+    {
+      "file": "errors.AKUTEN",
+      "line": 6,
+      "message": "cannot read missing.AKUTEN: No such file or directory"
+    },
+    {
+      "file": "errors.AKUTEN",
+      "line": 6,
+      "message": "notes.txt is not an .AKUTEN file"
+    },
+    {
+      "file": "errors.AKUTEN",
+      "line": 7,
+      "message": "expected !:< name:kind"
+    },
+    {
+      "file": "errors.AKUTEN",
+      "line": 20,
+      "message": "no line with >:! ends this block"
+    },
+    {
+      "file": "errors.AKUTEN",
+      "line": 3,
+      "message": "nothing is called nobody"
+    },
+    {
+      "file": "errors.AKUTEN",
+      "line": 4,
+      "message": "self refers to itself"
+    },
+    {
+      "file": "errors.AKUTEN",
+      "line": 5,
+      "message": "the function run is needed, but functions were not allowed to run"
+    },
+    {
+      "file": "errors.AKUTEN",
+      "line": 11,
+      "message": "too many references inside each other at v8"
+    }
+  ]
+}
